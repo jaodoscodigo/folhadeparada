@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guia Rápido de Emergência — Cálculo de Doses e Diluições</title>
+  <meta name="description" content="Cálculo rápido de doses, diluições e vazões em BIC para emergência, com impressão otimizada em folha A4." />
+  <meta property="og:title" content="Guia Rápido de Emergência" />
+  <meta property="og:description" content="Cálculo rápido de doses, diluições e vazões em BIC para emergência, com impressão otimizada em folha A4." />
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -13,6 +16,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -31,6 +35,13 @@
         }
       }
     };
+    (function () {
+      try {
+        if (localStorage.getItem('tema-emergencia') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
   </script>
 
   <style>
@@ -62,6 +73,18 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
     }
 
+    html.dark body {
+      background-color: #020617;
+      color: #f1f5f9;
+    }
+    html.dark input[type="range"] {
+      background: #334155;
+    }
+    html.dark input[type="range"]::-webkit-slider-thumb {
+      background: #14b8a6;
+      border-color: #0f172a;
+    }
+
     /* Regras estritas de impressão para caber perfeitamente em 1 folha A4 */
     #print-sheet {
       display: none;
@@ -73,6 +96,7 @@
         margin: 8mm 8mm 8mm 8mm;
       }
 
+      html.dark body,
       body {
         background: #ffffff !important;
         color: #0f172a !important;
@@ -149,14 +173,14 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
 
   <!-- ===================================================================== -->
   <!-- MODAL DE SELEÇÃO DE TÓPICOS PARA IMPRESSÃO                            -->
   <!-- ===================================================================== -->
-  <div id="print-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
-      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+  <div id="print-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 dark:bg-black/70 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-md overflow-hidden">
+      <div class="bg-slate-900 dark:bg-slate-950 text-white px-5 py-3.5 flex items-center justify-between border-b border-transparent dark:border-slate-800">
         <div>
           <h3 class="font-bold text-sm sm:text-base">Selecionar Tópicos para Impressão</h3>
           <p class="text-[11px] text-slate-300">Escolha quais seções (1 a 6) devem aparecer na folha A4</p>
@@ -168,42 +192,42 @@
 
       <div class="p-4 space-y-2.5">
         <div class="flex items-center justify-between text-[11px] mb-1">
-          <span class="font-semibold text-slate-500 uppercase tracking-wide">Tópicos disponíveis</span>
+          <span class="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Tópicos disponíveis</span>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="selecionarTodosTopicosPrint(true)" class="text-teal-700 hover:underline font-semibold">Marcar todos</button>
-            <span class="text-slate-300">|</span>
-            <button type="button" onclick="selecionarTodosTopicosPrint(false)" class="text-slate-500 hover:underline font-semibold">Limpar</button>
+            <button type="button" onclick="selecionarTodosTopicosPrint(true)" class="text-teal-700 dark:text-teal-400 hover:underline font-semibold">Marcar todos</button>
+            <span class="text-slate-300 dark:text-slate-600">|</span>
+            <button type="button" onclick="selecionarTodosTopicosPrint(false)" class="text-slate-500 dark:text-slate-400 hover:underline font-semibold">Limpar</button>
           </div>
         </div>
 
-        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-blue-50/60 cursor-pointer transition">
+        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-blue-50/60 dark:hover:bg-blue-950/40 cursor-pointer transition">
           <input id="print-topic-1" type="checkbox" checked class="w-4 h-4 accent-blue-700 rounded" />
-          <span class="text-sm font-semibold text-slate-800">1. Sedoanalgesia Contínua (BIC)</span>
+          <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">1. Sedoanalgesia Contínua (BIC)</span>
         </label>
-        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-purple-50/60 cursor-pointer transition">
+        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-purple-50/60 dark:hover:bg-purple-950/40 cursor-pointer transition">
           <input id="print-topic-2" type="checkbox" checked class="w-4 h-4 accent-purple-700 rounded" />
-          <span class="text-sm font-semibold text-slate-800">2. Bloqueio Neuromuscular Contínuo (BIC)</span>
+          <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">2. Bloqueio Neuromuscular Contínuo (BIC)</span>
         </label>
-        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-teal-50/60 cursor-pointer transition">
+        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-teal-50/60 dark:hover:bg-teal-950/40 cursor-pointer transition">
           <input id="print-topic-3" type="checkbox" checked class="w-4 h-4 accent-teal-700 rounded" />
-          <span class="text-sm font-semibold text-slate-800">3. Drogas Vasoativas e Vasodilatadores (DVA / BIC)</span>
+          <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">3. Drogas Vasoativas e Vasodilatadores (DVA / BIC)</span>
         </label>
-        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
+        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">
           <input id="print-topic-4" type="checkbox" checked class="w-4 h-4 accent-slate-800 rounded" />
-          <span class="text-sm font-semibold text-slate-800">4. Sequência Rápida de Intubação (IOT / SRI)</span>
+          <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">4. Sequência Rápida de Intubação (IOT / SRI)</span>
         </label>
-        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-orange-50/60 cursor-pointer transition">
+        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-orange-50/60 dark:hover:bg-orange-950/40 cursor-pointer transition">
           <input id="print-topic-5" type="checkbox" checked class="w-4 h-4 accent-orange-700 rounded" />
-          <span class="text-sm font-semibold text-slate-800">5. Sedoanalgesia para Procedimentos</span>
+          <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">5. Sedoanalgesia para Procedimentos</span>
         </label>
-        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
+        <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition">
           <input id="print-topic-6" type="checkbox" checked class="w-4 h-4 accent-slate-700 rounded" />
-          <span class="text-sm font-semibold text-slate-800">6. Outros</span>
+          <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">6. Outros</span>
         </label>
       </div>
 
-      <div class="bg-slate-50 border-t border-slate-200 px-5 py-3 flex items-center justify-end gap-2">
-        <button type="button" onclick="fecharModalImpressao()" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition">
+      <div class="bg-slate-50 dark:bg-slate-800/70 border-t border-slate-200 dark:border-slate-700 px-5 py-3 flex items-center justify-end gap-2">
+        <button type="button" onclick="fecharModalImpressao()" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
           Cancelar
         </button>
         <button type="button" onclick="confirmarImpressaoSelecionada()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-sm transition">
@@ -221,7 +245,7 @@
   <!-- ===================================================================== -->
   <div id="app-ui" class="min-h-screen flex flex-col">
     <!-- Cabeçalho Superior Compacto -->
-    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <header class="bg-slate-900 dark:bg-slate-950 dark:border-b dark:border-slate-800 text-white shadow-md sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center font-extrabold text-xs shadow-inner">
@@ -232,51 +256,70 @@
             <p class="text-[10px] text-slate-300 leading-tight">Doses, Diluições e Vazões em BIC</p>
           </div>
         </div>
-        <button type="button" onclick="prepararEImprimir()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-          </svg>
-          Imprimir Ficha (A4)
-        </button>
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            onclick="alternarTema()"
+            aria-label="Alternar tema escuro"
+            title="Alternar tema claro/escuro"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-100 border border-slate-700 transition"
+          >
+            <svg id="theme-icon-moon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+            <svg id="theme-icon-sun" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+            <span id="theme-toggle-label">Escuro</span>
+          </button>
+          <button type="button" onclick="prepararEImprimir()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            Imprimir Ficha (A4)
+          </button>
+        </div>
       </div>
     </header>
 
     <!-- Barra de Identificação do Paciente e Peso (Compacta e Centralizada) -->
-    <section class="bg-white border-b border-slate-200 shadow-xs">
+    <section class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xs transition-colors">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 items-end">
         <div class="lg:col-span-2">
-          <label for="patient-name" class="block text-[9px] uppercase font-bold text-slate-500 mb-0.5">Paciente</label>
-          <input id="patient-name" type="text" placeholder="Nome do paciente (opcional)" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
+          <label for="patient-name" class="block text-[9px] uppercase font-bold text-slate-500 dark:text-slate-400 mb-0.5">Paciente</label>
+          <input id="patient-name" type="text" placeholder="Nome do paciente (opcional)" class="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 dark:focus:ring-teal-900/50" />
         </div>
         <div>
-          <label for="patient-bed" class="block text-[9px] uppercase font-bold text-slate-500 mb-0.5">Leito</label>
-          <input id="patient-bed" type="text" placeholder="Ex: Sala Vermelha 02" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
+          <label for="patient-bed" class="block text-[9px] uppercase font-bold text-slate-500 dark:text-slate-400 mb-0.5">Leito</label>
+          <input id="patient-bed" type="text" placeholder="Ex: Sala Vermelha 02" class="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 dark:focus:ring-teal-900/50" />
         </div>
         <div>
-          <label for="patient-age-sex" class="block text-[9px] uppercase font-bold text-slate-500 mb-0.5">Idade / Sexo</label>
-          <input id="patient-age-sex" type="text" placeholder="Ex: 58a / M" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
+          <label for="patient-age-sex" class="block text-[9px] uppercase font-bold text-slate-500 dark:text-slate-400 mb-0.5">Idade / Sexo</label>
+          <input id="patient-age-sex" type="text" placeholder="Ex: 58a / M" class="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 dark:focus:ring-teal-900/50" />
         </div>
         <div>
-          <label for="patient-datetime" class="block text-[9px] uppercase font-bold text-slate-500 mb-0.5">Data / Hora</label>
-          <input id="patient-datetime" type="text" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
+          <label for="patient-datetime" class="block text-[9px] uppercase font-bold text-slate-500 dark:text-slate-400 mb-0.5">Data / Hora</label>
+          <input id="patient-datetime" type="text" class="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 dark:focus:ring-teal-900/50" />
         </div>
       </div>
 
       <!-- Controle de Peso Centralizado -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-2.5 flex justify-center">
-        <div class="bg-teal-50 border border-teal-200 rounded-xl px-3.5 py-2 flex flex-col items-center justify-center gap-1.5 w-full max-w-xl shadow-xs">
-          <span class="text-[10px] uppercase font-extrabold text-teal-800 tracking-wide">Peso Estimado / Atual (kg)</span>
+        <div class="bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 rounded-xl px-3.5 py-2 flex flex-col items-center justify-center gap-1.5 w-full max-w-xl shadow-xs">
+          <span class="text-[10px] uppercase font-extrabold text-teal-800 dark:text-teal-300 tracking-wide">Peso Estimado / Atual (kg)</span>
           <div class="flex flex-wrap items-center justify-center gap-1.5">
-            <button type="button" onclick="ajustarPeso(-10)" class="px-2 py-1 rounded-md bg-white border border-teal-300 text-teal-900 font-bold text-xs hover:bg-teal-100 transition">-10</button>
-            <button type="button" onclick="ajustarPeso(-5)" class="px-2 py-1 rounded-md bg-white border border-teal-300 text-teal-900 font-bold text-xs hover:bg-teal-100 transition">-5</button>
-            <button type="button" onclick="ajustarPeso(-1)" class="px-2 py-1 rounded-md bg-white border border-teal-300 text-teal-900 font-bold text-xs hover:bg-teal-100 transition">-1</button>
+            <button type="button" onclick="ajustarPeso(-10)" class="px-2 py-1 rounded-md bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-teal-900 dark:text-teal-200 font-bold text-xs hover:bg-teal-100 dark:hover:bg-teal-900/50 transition">-10</button>
+            <button type="button" onclick="ajustarPeso(-5)" class="px-2 py-1 rounded-md bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-teal-900 dark:text-teal-200 font-bold text-xs hover:bg-teal-100 dark:hover:bg-teal-900/50 transition">-5</button>
+            <button type="button" onclick="ajustarPeso(-1)" class="px-2 py-1 rounded-md bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-teal-900 dark:text-teal-200 font-bold text-xs hover:bg-teal-100 dark:hover:bg-teal-900/50 transition">-1</button>
             <div class="flex items-center gap-1 mx-1">
-              <input id="patient-weight" type="number" min="1" max="300" step="0.5" value="70" oninput="atualizarPeso(this.value)" class="w-16 text-center font-extrabold text-sm text-teal-900 bg-white border-2 border-teal-500 rounded-lg py-0.5 focus:outline-none" />
-              <span class="text-xs font-bold text-teal-900">kg</span>
+              <input id="patient-weight" type="number" min="1" max="300" step="0.5" value="70" oninput="atualizarPeso(this.value)" class="w-16 text-center font-extrabold text-sm text-teal-900 dark:text-teal-100 bg-white dark:bg-slate-900 border-2 border-teal-500 rounded-lg py-0.5 focus:outline-none" />
+              <span class="text-xs font-bold text-teal-900 dark:text-teal-200">kg</span>
             </div>
-            <button type="button" onclick="ajustarPeso(1)" class="px-2 py-1 rounded-md bg-white border border-teal-300 text-teal-900 font-bold text-xs hover:bg-teal-100 transition">+1</button>
-            <button type="button" onclick="ajustarPeso(5)" class="px-2 py-1 rounded-md bg-white border border-teal-300 text-teal-900 font-bold text-xs hover:bg-teal-100 transition">+5</button>
-            <button type="button" onclick="ajustarPeso(10)" class="px-2 py-1 rounded-md bg-white border border-teal-300 text-teal-900 font-bold text-xs hover:bg-teal-100 transition">+10</button>
+            <button type="button" onclick="ajustarPeso(1)" class="px-2 py-1 rounded-md bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-teal-900 dark:text-teal-200 font-bold text-xs hover:bg-teal-100 dark:hover:bg-teal-900/50 transition">+1</button>
+            <button type="button" onclick="ajustarPeso(5)" class="px-2 py-1 rounded-md bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-teal-900 dark:text-teal-200 font-bold text-xs hover:bg-teal-100 dark:hover:bg-teal-900/50 transition">+5</button>
+            <button type="button" onclick="ajustarPeso(10)" class="px-2 py-1 rounded-md bg-white dark:bg-slate-800 border border-teal-300 dark:border-teal-700 text-teal-900 dark:text-teal-200 font-bold text-xs hover:bg-teal-100 dark:hover:bg-teal-900/50 transition">+10</button>
           </div>
         </div>
       </div>
@@ -288,7 +331,7 @@
     </main>
 
     <!-- Rodapé Discreto -->
-    <footer class="bg-slate-100 border-t border-slate-200 py-3 px-4 text-center text-[11px] text-slate-500">
+    <footer class="bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-3 px-4 text-center text-[11px] text-slate-500 dark:text-slate-400">
       Ferramenta de apoio à decisão clínica. Sempre realize dupla checagem de doses, diluições e protocolos institucionais antes da administração.
     </footer>
   </div>
@@ -307,20 +350,22 @@
     // Estado Global
     let pesoAtual = 70;
 
-    // 1. Sedoanalgesia Contínua (BIC) — EXATAMENTE conforme a planilha
+    // 1. Sedoanalgesia Contínua (BIC)
     const drogasSedo = [
       {
         id: 'sedo-midazolam',
         nome: 'Midazolam',
         diluicoes: [
-          { label: '2 amp (50 mg/10 mL) + 80 mL SF (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' },
-          { label: '10 amp (15 mg/3 mL) + 120 mL SF (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' }
+          { label: '50 mL (250 mg/50 mL) + 200 mL SF 0,9% ou SG 5% (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' },
+          { label: '30 mL (150 mg/30 mL) + 120 mL SF 0,9% ou SG 5% (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' },
+          { label: '40 mL (200 mg/40 mL) + 60 mL SF 0,9% ou SG 5% (2 mg/mL)', conc: 2, unidadeConc: 'mg/mL' },
+          { label: '50 mL (250 mg/50 mL) puro (5 mg/mL)', conc: 5, unidadeConc: 'mg/mL' }
         ],
         diluicaoIdx: 0,
         doseInicialMin: 0.1,
         doseInicialMax: 0.3,
         doseInicialUnid: 'mg',
-        doseInicialLabel: '0,1–0,3 mg/kg',
+        doseInicialLabel: 'SRI: 0,1–0,3 mg/kg EV lento (30 s–1 min)',
         unidadeDose: 'mg/kg/h',
         pesoDependente: true,
         minDose: 0.01,
@@ -328,136 +373,111 @@
         stepDose: 0.01,
         doseAtual: 0.05,
         dosesTabela: [0.01, 0.05, 0.1, 0.15, 0.2],
-        nota: 'Manutenção: 0,01–0,2 mg/kg/h.',
+        nota: '',
         incluirImpressao: true
       },
       {
         id: 'sedo-quetamina',
-        nome: 'Quetamina (Cetamina)',
+        nome: 'Ketamina (Cetamina)',
         diluicoes: [
-          {
-            label: 'Padrão 1: 10 mL (500 mg) + 490 mL soro = 500 mL (1 mg/mL)',
-            conc: 1,
-            unidadeConc: 'mg/mL',
-            minDose: 0.1,
-            maxDose: 1.0,
-            stepDose: 0.05,
-            dosesTabela: [0.1, 0.25, 0.5, 0.75, 1.0]
-          },
-          {
-            label: 'Padrão 2: 2 mL (100 mg) + 98 mL soro = 100 mL (1 mg/mL)',
-            conc: 1,
-            unidadeConc: 'mg/mL',
-            minDose: 0.1,
-            maxDose: 1.0,
-            stepDose: 0.05,
-            dosesTabela: [0.1, 0.25, 0.5, 0.75, 1.0]
-          },
-          {
-            label: 'Concentrada: 10 mL (500 mg) + 240 mL soro = 250 mL (2 mg/mL)',
-            conc: 2,
-            unidadeConc: 'mg/mL',
-            minDose: 0.05,
-            maxDose: 0.5,
-            stepDose: 0.05,
-            dosesTabela: [0.05, 0.1, 0.2, 0.35, 0.5]
-          }
+          { label: '2 mL (100 mg) + 98 mL SG 5% = 100 mL (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' },
+          { label: '10 mL (500 mg) + 490 mL SG 5% = 500 mL (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' },
+          { label: '2 mL (100 mg) + 8 mL SF 0,9% = 10 mL (10 mg/mL)', conc: 10, unidadeConc: 'mg/mL' }
         ],
         diluicaoIdx: 0,
-        doseInicialMin: 1,
+        doseInicialMin: 0.5,
         doseInicialMax: 2,
         doseInicialUnid: 'mg',
-        doseInicialLabel: '1–2 mg/kg',
+        doseInicialLabel: '0,5–2 mg/kg (choque: 0,5–1 mg/kg)',
         unidadeDose: 'mg/kg/h',
         pesoDependente: true,
-        minDose: 0.1,
+        minDose: 0.02,
         maxDose: 1.0,
-        stepDose: 0.05,
-        doseAtual: 0.5,
-        dosesTabela: [0.1, 0.25, 0.5, 0.75, 1.0],
-        nota: 'Padrão 1 e 2 (1 mg/mL): 0,1–1 mg/kg/h | Concentrada (2 mg/mL): 0,05–0,5 mg/kg/h.',
+        stepDose: 0.02,
+        doseAtual: 0.1,
+        dosesTabela: [0.05, 0.1, 0.25, 0.5, 0.75, 1.0],
+        nota: '',
         incluirImpressao: true
       },
       {
         id: 'sedo-propofol',
         nome: 'Propofol',
         diluicoes: [
-          { label: '50 a 100 mL puro (10 mg/mL)', conc: 10, unidadeConc: 'mg/mL' }
+          { label: 'Sedação contínua: frasco-ampola 50 mL puro (10 mg/mL)', conc: 10000, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
-        doseInicialMin: 1.5,
-        doseInicialMax: 3,
-        doseInicialUnid: 'mg',
-        doseInicialLabel: '1,5–3 mg/kg',
-        unidadeDose: 'mg/kg/h',
+        unidadeDose: 'mcg/kg/min',
         pesoDependente: true,
-        minDose: 1.5,
-        maxDose: 10.0,
-        stepDose: 0.5,
-        doseAtual: 1.5,
-        dosesTabela: [1.5, 3.0, 4.5, 6.0, 8.0, 10.0],
-        nota: 'Manutenção: 1,5–10 mg/kg/h (≈ 25–150 mcg/kg/min).',
+        minDose: 5,
+        maxDose: 150,
+        stepDose: 5,
+        doseAtual: 25,
+        dosesTabela: [5, 15, 25, 50, 100, 150],
+        nota: '',
         incluirImpressao: true
       },
       {
         id: 'sedo-precedex',
         nome: 'Precedex (Dexmedetomidina)',
         diluicoes: [
-          { label: '2 amp (200 mcg/2 mL = 4 mL) + 96 mL SF = 100 mL (4 mcg/mL)', conc: 4, unidadeConc: 'mcg/mL' },
-          { label: '1 amp (200 mcg/2 mL = 2 mL) + 98 mL SF = 100 mL (2 mcg/mL)', conc: 2, unidadeConc: 'mcg/mL' }
+          { label: '2 mL (200 mcg) + 48 mL SF 0,9% = 50 mL (4 mcg/mL)', conc: 4, unidadeConc: 'mcg/mL' },
+          { label: 'Bolsa pronta: 4 mcg/mL (100 mL)', conc: 4, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
         doseInicialMin: 1,
         doseInicialMax: 1,
         doseInicialUnid: 'mcg',
-        doseInicialLabel: '1 mcg/kg',
+        doseInicialLabel: '1 mcg/kg em 10 min (opcional)',
         unidadeDose: 'mcg/kg/h',
         pesoDependente: true,
         minDose: 0.2,
-        maxDose: 0.7,
-        stepDose: 0.05,
+        maxDose: 1.5,
+        stepDose: 0.1,
         doseAtual: 0.4,
-        dosesTabela: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
-        nota: 'Manutenção: 0,2–0,7 mcg/kg/h. Ataque/IOT: 1 mcg/kg em 10 min.',
+        dosesTabela: [0.2, 0.4, 0.6, 0.8, 1.0, 1.5],
+        nota: '',
         incluirImpressao: true
       },
       {
         id: 'sedo-fentanil',
         nome: 'Fentanil',
         diluicoes: [
-          { label: '20 mL (amp. 50 mcg/mL) + 80 mL SF (10 mcg/mL)', conc: 10, unidadeConc: 'mcg/mL' },
-          { label: '50 mL puro (50 mcg/mL)', conc: 50, unidadeConc: 'mcg/mL', fixoMlh: true, minMlh: 1, maxMlh: 2, stepMlh: 0.1, dosesTabelaMlh: [1, 1.2, 1.5, 1.8, 2] }
+          { label: '50 mL (2.500 mcg/50 mL) puro, sem diluição em BI (50 mcg/mL)', conc: 50, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
         doseInicialMin: 1,
         doseInicialMax: 2,
         doseInicialUnid: 'mcg',
-        doseInicialLabel: '1–2 mcg/kg',
+        doseInicialLabel: '1–2 mcg/kg (20–100 mcg)',
         unidadeDose: 'mcg/h',
         pesoDependente: false,
-        minDose: 50,
+        minDose: 20,
         maxDose: 200,
-        stepDose: 10,
-        doseAtual: 100,
-        dosesTabela: [50, 75, 100, 150, 200],
-        nota: 'BIC (dose fixa): 50–200 mcg/h (independe do peso). Na diluição 50 mL puro (50 mcg/mL), o slider trava em 1–2 mL/h.',
+        stepDose: 5,
+        doseAtual: 30,
+        dosesTabela: [20, 30, 50, 100, 150, 200],
+        nota: '',
         incluirImpressao: true
       },
       {
         id: 'sedo-morfina',
         nome: 'Morfina (Dimorf)',
         diluicoes: [
-          { label: '2 amp (10 mg/mL = 20 mg) + 98 mL SG 5% = 100 mL (0,2 mg/mL)', conc: 0.2, unidadeConc: 'mg/mL' }
+          { label: 'Contínua: 10 mL (10 mg/mL) + 90 mL SG 5% ou SF 0,9% = 100 mL (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' }
         ],
         diluicaoIdx: 0,
+        doseInicialMin: 0.05,
+        doseInicialMax: 0.05,
+        doseInicialUnid: 'mg',
+        doseInicialLabel: '0,05 mg/kg EV lento em 5 min (2–10 mg)',
         unidadeDose: 'mg/h',
         pesoDependente: false,
         minDose: 2,
-        maxDose: 4,
-        stepDose: 0.5,
+        maxDose: 30,
+        stepDose: 1,
         doseAtual: 2,
-        dosesTabela: [2, 2.5, 3, 3.5, 4],
-        nota: 'BIC (dose fixa): 2–4 mg/h (10–20 mL/h).',
+        dosesTabela: [2, 4, 6, 10, 20, 30],
+        nota: '',
         incluirImpressao: true
       },
       {
@@ -478,7 +498,7 @@
         stepDose: 0.01,
         doseAtual: 0.15,
         dosesTabela: [0.1, 0.12, 0.15, 0.18, 0.2],
-        nota: 'Dose: 0,1–0,2 mL/kg/h. Solução total de 40 mL (10 mg/mL lido | 2,5 mcg/mL dexmed. | 1,25 mg/mL cetamina | 100 mg/mL MgSO₄).',
+        nota: '',
         incluirImpressao: true
       },
       {
@@ -503,7 +523,7 @@
         stepDose: 0.1,
         doseAtual: 0.5,
         dosesTabela: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
-        nota: 'O que é? Combinação de Ketamina + Propofol (1:1) para sedação segura na emergência. Concentração: 5 mg de Ketamina + 5 mg de Propofol por mL. Prescrição na Prática: Fazer de 2 mL em 2 mL a cada 2 minutos e titular de acordo com a resposta do paciente.',
+        nota: '',
         incluirImpressao: true
       }
     ];
@@ -525,7 +545,7 @@
         stepDose: 1,
         doseAtual: 8,
         dosesTabela: [5, 6, 8, 10, 12],
-        nota: 'Manutenção em BIC: 5–12 mcg/kg/min (≈ 0,3–0,7 mg/kg/h). Monitorar TOF.',
+        nota: '',
         incluirImpressao: true
       },
       {
@@ -543,7 +563,7 @@
         stepDose: 0.5,
         doseAtual: 1.5,
         dosesTabela: [1, 1.5, 2, 2.5, 3],
-        nota: 'Manutenção em BIC: 1–3 mcg/kg/min. Eliminação independente de função renal/hepática (Hofmann).',
+        nota: '',
         incluirImpressao: true
       },
       {
@@ -560,7 +580,7 @@
         stepDose: 1,
         doseAtual: 5,
         dosesTabela: [5, 6, 8, 10],
-        nota: 'Manutenção em BIC: 5–10 mcg/kg/min.',
+        nota: '',
         incluirImpressao: true
       }
     ];
@@ -582,7 +602,7 @@
         stepDose: 0.05,
         doseAtual: 0.1,
         dosesTabela: [0.05, 0.1, 0.2, 0.5, 1.0, 3.0],
-        nota: 'Faixa: 0,05–3 mcg/kg/min.',
+        nota: '',
         mostrarTotalMin: true,
         incluirImpressao: true
       },
@@ -600,7 +620,7 @@
         stepDose: 0.01,
         doseAtual: 0.03,
         dosesTabela: [0.01, 0.02, 0.03, 0.04],
-        nota: 'Dose fixa (independe do peso): 0,01–0,04 U/min (3–12 mL/h).',
+        nota: '',
         incluirImpressao: true
       },
       {
@@ -617,7 +637,7 @@
         stepDose: 0.01,
         doseAtual: 0.05,
         dosesTabela: [0.02, 0.05, 0.1, 0.2, 0.5, 1.0],
-        nota: 'Faixa: 0,02–1 mcg/kg/min.',
+        nota: '',
         incluirImpressao: true
       },
       {
@@ -634,7 +654,7 @@
         stepDose: 1,
         doseAtual: 5,
         dosesTabela: [5, 8, 10, 11, 15, 20],
-        nota: 'Efeito beta-1: 5–10 mcg/kg/min | Efeito alfa: 11–20 mcg/kg/min. Nota: se usar 1 amp (50 mg/10 mL) + 230 mL SF, a conc. será ≈ 208 mcg/mL.',
+        nota: '',
         incluirImpressao: true
       },
       {
@@ -652,7 +672,7 @@
         stepDose: 0.5,
         doseAtual: 5,
         dosesTabela: [2, 5, 7.5, 10, 15, 20],
-        nota: 'Faixa: 2–20 mcg/kg/min.',
+        nota: '',
         incluirImpressao: true
       },
       {
@@ -669,7 +689,7 @@
         stepDose: 0.1,
         doseAtual: 0.5,
         dosesTabela: [0.3, 0.5, 1, 2, 5, 10],
-        nota: 'Faixa: 0,3–10 mcg/kg/min. Proteger da luz (fotossensível).',
+        nota: '',
         incluirImpressao: true
       },
       {
@@ -686,7 +706,7 @@
         stepDose: 5,
         doseAtual: 10,
         dosesTabela: [5, 10, 20, 50, 100, 200],
-        nota: 'Dose usual corrigida (fixa): 5–200 mcg/min (1,5–60 mL/h).',
+        nota: '',
         incluirImpressao: true
       },
       {
@@ -703,7 +723,7 @@
         stepDose: 5,
         doseAtual: 25,
         dosesTabela: [25, 30, 40, 50],
-        nota: 'Faixa corrigida: 25–50 mcg/kg/min. Nota: se usar 100 mg/10 mL + 90 mL SF, a conc. será 1 mg/mL (1000 mcg/mL).',
+        nota: '',
         incluirImpressao: true
       }
     ];
@@ -713,10 +733,10 @@
       {
         id: 'iot-fentanil',
         nome: 'Fentanil (50 mcg/mL)',
-        formulaLabel: 'Usual: 2·W/50 a 5·W/50 mL | Graves: 2·W/50 mL',
-        calcularMl: (peso) => `${formatarNum((2 * peso) / 50, 2)}–${formatarNum((5 * peso) / 50, 2)} mL<br><span class="text-xs font-semibold text-slate-600">Graves: ${formatarNum((2 * peso) / 50, 2)} mL</span>`,
+        formulaLabel: 'Usual: 2·W/50 a 5·W/50 mL | Pré-med SRI: 3·W/50 mL | Graves: 2·W/50 mL',
+        calcularMl: (peso) => `${formatarNum((2 * peso) / 50, 2)}–${formatarNum((5 * peso) / 50, 2)} mL<br><span class="text-xs font-semibold text-blue-800 dark:text-blue-300">Pré-med (3 mcg/kg): ${formatarNum((3 * peso) / 50, 2)} mL</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Graves: ${formatarNum((2 * peso) / 50, 2)} mL</span>`,
         inicioAcao: '1–2 min',
-        observacao: 'Analgesia / pré-tratamento — Usual: 2–5 mcg/kg | <strong>Pacientes graves: 2 mcg/kg</strong>',
+        observacao: 'Analgesia / pré-tratamento — Usual: 2–5 mcg/kg | Pré-medicação SRI: <strong>3 mcg/kg</strong> EV lento (30–60 s), 3 min antes | <strong>Pacientes graves: 2 mcg/kg</strong>',
         incluirImpressao: true
       },
       {
@@ -731,19 +751,32 @@
       {
         id: 'iot-cetamina',
         nome: 'Cetamina (2 mg/mL)',
-        formulaLabel: 'Intubação: 1·W/2 a 2·W/2 mL | Dor: 0,3·W/2 a 0,5·W/2 mL',
-        calcularMl: (peso) => `Intub: ${formatarNum((1 * peso) / 2, 2)}–${formatarNum((2 * peso) / 2, 2)} mL<br><span class="text-xs font-semibold text-slate-600">Dor: ${formatarNum((0.3 * peso) / 2, 2)}–${formatarNum((0.5 * peso) / 2, 2)} mL</span>`,
+        formulaLabel: 'Intubação: 1·W/2 a 2·W/2 mL | Choque: 0,5·W/2 a 1·W/2 mL | Dor: 0,3·W/2 a 0,5·W/2 mL',
+        calcularMl: (peso) => `Intub: ${formatarNum((1 * peso) / 2, 2)}–${formatarNum((2 * peso) / 2, 2)} mL<br><span class="text-xs font-semibold text-amber-700 dark:text-amber-400">Choque (½): ${formatarNum((0.5 * peso) / 2, 2)}–${formatarNum((1 * peso) / 2, 2)} mL</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Dor: ${formatarNum((0.3 * peso) / 2, 2)}–${formatarNum((0.5 * peso) / 2, 2)} mL</span>`,
         inicioAcao: '30–60 s',
-        observacao: 'Solução 2 mg/mL — Intubação (1–2 mg/kg) | Dor (0,3–0,5 mg/kg)',
+        observacao: 'Solução 2 mg/mL — Intubação (1–2 mg/kg em dose única, 1 min; <strong>no choque reduzir pela metade</strong>) | Dor (0,3–0,5 mg/kg)',
         incluirImpressao: true
       },
       {
         id: 'iot-propofol',
         nome: 'Propofol (10 mg/mL)',
         formulaLabel: 'Hígido: 2·W/10 | Idoso: 1·W/10 | Chocado: 0,5·W/10 mL',
-        calcularMl: (peso) => `<div class="inline-block bg-emerald-100 border border-emerald-300 text-emerald-900 rounded px-1.5 py-0.5 font-extrabold mb-0.5">Hígido: ${formatarNum((2 * peso) / 10, 2)} mL</div><br><span class="text-xs font-semibold text-slate-600">Idoso: ${formatarNum((1 * peso) / 10, 2)} mL</span><br><span class="text-xs font-semibold text-slate-600">Chocado: ${formatarNum((0.5 * peso) / 10, 2)} mL</span>`,
+        calcularMl: (peso) => `<div class="inline-block bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 rounded px-1.5 py-0.5 font-extrabold mb-0.5">Hígido: ${formatarNum((2 * peso) / 10, 2)} mL</div><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Idoso: ${formatarNum((1 * peso) / 10, 2)} mL</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Chocado: ${formatarNum((0.5 * peso) / 10, 2)} mL</span>`,
         inicioAcao: '30–45 s',
         observacao: 'Indutor (10 mg/mL) — <strong>Hígido: 2 mg/kg</strong> | Idoso: 1 mg/kg | Chocado: 0,5 mg/kg',
+        incluirImpressao: true
+      },
+      {
+        id: 'iot-midazolam',
+        nome: 'Midazolam (5 mg/mL)',
+        formulaLabel: '0,1·W/5 a 0,3·W/5 mL',
+        calcularMl: (peso) => {
+          const mgMin = 0.1 * peso;
+          const mgMax = 0.3 * peso;
+          return `${formatarNum(mgMin / 5, 2)}–${formatarNum(mgMax / 5, 2)} mL<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">(${formatarNum(mgMin, 1)}–${formatarNum(mgMax, 1)} mg)</span>`;
+        },
+        inicioAcao: '1–2 min',
+        observacao: 'Indutor alternativo — <strong>0,1–0,3 mg/kg</strong> EV em bólus lento (30 s–1 min)',
         incluirImpressao: true
       },
       {
@@ -767,21 +800,18 @@
       {
         id: 'iot-precedex',
         nome: 'Precedex (Dexmedetomidina)',
-        formulaLabel: '1·W mcg em 10 min (4 mcg/mL: W/4 mL | 2 mcg/mL: W/2 mL)',
+        formulaLabel: '1·W mcg em 10 min (4 mcg/mL: W/4 mL)',
         calcularMl: (peso) => {
           const doseMcg = 1 * peso;
           const ml4 = doseMcg / 4;
-          const ml2 = doseMcg / 2;
           const rate4 = ml4 * 6; // infusão em 10 min = 6x/h
-          const rate2 = ml2 * 6;
           return `
-            <div class="font-extrabold text-slate-900">${formatarNum(doseMcg, 0)} mcg (10 min)</div>
-            <div class="text-xs font-semibold text-emerald-700">4 mcg/mL: ${formatarNum(ml4, 2)} mL (${formatarNum(rate4, 1)} mL/h)</div>
-            <div class="text-xs font-semibold text-blue-800">2 mcg/mL: ${formatarNum(ml2, 2)} mL (${formatarNum(rate2, 1)} mL/h)</div>
+            <div class="font-extrabold text-slate-900 dark:text-slate-100">${formatarNum(doseMcg, 0)} mcg (10 min)</div>
+            <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">4 mcg/mL: ${formatarNum(ml4, 2)} mL (${formatarNum(rate4, 1)} mL/h)</div>
           `;
         },
         inicioAcao: '10 min (infusão)',
-        observacao: 'Ataque/IOT: 1 mcg/kg em 10 min (monitorar bradicardia e hipotensão)',
+        observacao: 'Ataque/IOT: 1 mcg/kg em 10 min em solução 4 mcg/mL (monitorar bradicardia e hipotensão)',
         incluirImpressao: true
       }
     ];
@@ -791,46 +821,64 @@
       {
         id: 'proc-fentanil',
         nome: 'Fentanil (50 mcg/mL)',
-        formulaLabel: 'Dose fixa: 1 a 2 mL EV',
-        calcularMl: () => '1–2 mL EV',
+        formulaLabel: 'Fixa: 1–2 mL EV | Adj. regional: 0,5–2 mL (25–100 mcg) | Dor severa: 1–2 mL',
+        calcularMl: () => '1–2 mL EV<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Regional: 0,5–2 mL (25–100 mcg)</span>',
         inicioAcao: '1–2 min',
-        observacao: 'Analgesia IV lenta — dose fixa 1–2 mL EV (50–100 mcg; titular conforme dor e padrão respiratório)',
+        observacao: 'Analgesia IV lenta — dose fixa 1–2 mL EV (50–100 mcg) | Adjunto à anestesia regional: 25–100 mcg/dose EV em 1–2 min | Dor severa: 50–100 mcg/dose EV a cada 1–2 h (titular conforme dor e padrão respiratório)',
         incluirImpressao: true
       },
       {
         id: 'proc-dimorf',
         nome: 'Morfina (Dimorf)',
-        formulaLabel: 'Dose fixa: 2 a 3 mg EV bolus a cada 2–5 min',
-        calcularMl: () => '2–3 mg EV bolus',
+        formulaLabel: 'Bolus: 2–3 mg EV | Ataque: 0,05·W mg (2–10 mg) | Interm.: 1 mL (10 mg/mL) + 10 mL AD',
+        calcularMl: (peso) => {
+          const ataque = 0.05 * peso;
+          return `2–3 mg EV bolus<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Ataque: ${formatarNum(ataque, 1)} mg EV (5 min)</span>`;
+        },
         inicioAcao: '2–5 min',
-        observacao: 'Analgesia — 2–3 mg EV em bolus a cada 2–5 min até alívio da dor (monitorar sedação e FR)',
+        observacao: 'Analgesia — 2–3 mg EV em bolus a cada 2–5 min até alívio da dor | Ataque: 0,05 mg/kg (2–10 mg) EV lento em 5 min (repetir em 15–30 min s/n) | Preparo intermitente: 1 mL (10 mg/mL) + 10 mL AD (≈ 1 mg/mL; bólus 2 mg = 2 mL) | Manutenção: 2–4 mg até 4/4h',
         incluirImpressao: true
       },
       {
         id: 'proc-midazolam',
         nome: 'Midazolam (5 mg/mL)',
-        formulaLabel: 'Dose fixa: 2 mg (0,4 mL) EV a cada 2 min',
-        calcularMl: () => '2 mg (0,4 mL) EV',
+        formulaLabel: 'Dose fixa: 0,25–2 mg (0,05–0,4 mL) EV em 2 min',
+        calcularMl: () => '0,25–2 mg EV<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">(0,05–0,4 mL)</span>',
         inicioAcao: '1–3 min',
-        observacao: 'Sedação leve — 2 mg EV a cada 2 min até efeito desejado',
+        observacao: 'Sedação para procedimentos — <strong>0,25–2 mg</strong> EV em 2 min, podendo repetir a cada 2–5 min se necessário',
         incluirImpressao: true
       },
       {
         id: 'proc-propofol',
         nome: 'Propofol (10 mg/mL)',
-        formulaLabel: '0,5·W/10 a 1·W/10 mL',
+        formulaLabel: '0,5·W/10 a 1·W/10 mL (frasco-amp. 10 ou 20 mL puro)',
         calcularMl: (peso) => `${formatarNum((0.5 * peso) / 10, 2)}–${formatarNum((1 * peso) / 10, 2)} mL`,
         inicioAcao: '30–45 s',
-        observacao: 'Sedação rápida — 0,5–1 mg/kg IV (reduzir em idosos/instáveis)',
+        observacao: 'Sedação rápida — 0,5–1 mg/kg IV (frasco-ampola 10 ou 20 mL puro; reduzir em idosos/instáveis)',
         incluirImpressao: true
       },
       {
         id: 'proc-cetamina',
         nome: 'Cetamina (50 mg/mL)',
-        formulaLabel: 'Sedação inic: 1–2·W/50 | Leve: 0,05–0,3·W/50 | Analg. PS: 0,1–0,3·W/50 EV (1–2·W/50 IM)',
-        calcularMl: (peso) => `Sed. inicial: <strong>${formatarNum((1 * peso) / 50, 2)}–${formatarNum((2 * peso) / 50, 2)} mL</strong> EV<br><span class="text-xs font-semibold text-slate-600">Sed. leve: ${formatarNum((0.05 * peso) / 50, 2)}–${formatarNum((0.3 * peso) / 50, 2)} mL EV</span><br><span class="text-xs font-semibold text-slate-600">Analg. PS: ${formatarNum((0.1 * peso) / 50, 2)}–${formatarNum((0.3 * peso) / 50, 2)} mL EV (${formatarNum((1 * peso) / 50, 2)}–${formatarNum((2 * peso) / 50, 2)} mL IM)</span>`,
+        formulaLabel: 'Sedação inic: 1–2·W/50 | Repetir: 0,5–1·W/50 | Menor: 0,25–0,5·W/50 | Analg. PS: 0,1–0,3·W/50 EV (1–2·W/50 IM)',
+        calcularMl: (peso) => `Sed. inicial: <strong>${formatarNum((1 * peso) / 50, 2)}–${formatarNum((2 * peso) / 50, 2)} mL</strong> EV<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Repetir: ${formatarNum((0.5 * peso) / 50, 2)}–${formatarNum((1 * peso) / 50, 2)} mL EV</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Menor dose: ${formatarNum((0.25 * peso) / 50, 2)}–${formatarNum((0.5 * peso) / 50, 2)} mL EV</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Analg. PS: ${formatarNum((0.1 * peso) / 50, 2)}–${formatarNum((0.3 * peso) / 50, 2)} mL EV (${formatarNum((1 * peso) / 50, 2)}–${formatarNum((2 * peso) / 50, 2)} mL IM)</span>`,
         inicioAcao: '30–60 s',
-        observacao: 'Ampola 50 mg/mL — Sedação inicial: 1–2 mg/kg EV (repetir metade da dose a cada 5–10 min) | Sedação leve: 0,05–0,3 mg/kg EV | Analgesia PS: 0,1–0,3 mg/kg EV ou 1–2 mg/kg IM',
+        observacao: 'Ampola 50 mg/mL — Sedação inicial: 1–2 mg/kg em 1–2 min (repetir 0,5–1 mg/kg a cada 5–10 min se necessário; doses menores 0,25–0,5 mg/kg conforme sedação concomitante/estado clínico) | Analgesia PS: 0,1–0,3 mg/kg EV ou 1–2 mg/kg IM',
+        incluirImpressao: true
+      },
+      {
+        id: 'proc-precedex',
+        nome: 'Precedex (Dexmedetomidina — 4 mcg/mL)',
+        formulaLabel: 'Ataque: 0,5–1·W mcg (10 min) | Manut.: 0,1–0,8 mcg/kg/h',
+        calcularMl: (peso) => {
+          const minMcg = 0.5 * peso;
+          const maxMcg = 1 * peso;
+          const mlMin = minMcg / 4;
+          const mlMax = maxMcg / 4;
+          return `Ataque: ${formatarNum(mlMin, 1)}–${formatarNum(mlMax, 1)} mL<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">BIC: ${formatarNum((0.1 * peso) / 4, 1)}–${formatarNum((0.8 * peso) / 4, 1)} mL/h</span>`;
+        },
+        inicioAcao: '10 min (infusão)',
+        observacao: 'Adjuvante em procedimentos — ataque 0,5–1 mcg/kg em 10 min (limite inferior para menos invasivos, ex.: oftalmológicos) | Manutenção: 0,1–0,8 mcg/kg/h (titular conforme efeito)',
         incluirImpressao: true
       },
       {
@@ -851,7 +899,7 @@
           const mgMax = 0.2 * peso;
           const mlMin = mgMin / 5;
           const mlMax = mgMax / 5;
-          return `${formatarNum(mlMin, 2)}–${formatarNum(mlMax, 2)} mL<br><span class="text-xs font-semibold text-slate-600">(${formatarNum(mgMin, 1)}–${formatarNum(mgMax, 1)} mg)</span>`;
+          return `${formatarNum(mlMin, 2)}–${formatarNum(mlMax, 2)} mL<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">(${formatarNum(mgMin, 1)}–${formatarNum(mgMax, 1)} mg)</span>`;
         },
         inicioAcao: '1–3 min',
         observacao: 'Sedação leve pré-procedimentos — 0,1–0,2 mg/kg EV lento',
@@ -870,7 +918,7 @@
           • 100 mL de SG 50% + 10 U de Insulina Regular<br>
           <em>ou</em> 500 mL de SG 10% + 10 U de Insulina Regular<br>
           <em>ou</em> 1000 mL de SG 5% + 10 U de Insulina Regular<br>
-          <span class="text-slate-600">Concentração: <strong>5 g de glicose por unidade de IR</strong> · Infundir em <strong>30 a 60 minutos</strong></span>
+          <span class="text-slate-600 dark:text-slate-400">Concentração: <strong>5 g de glicose por unidade de IR</strong> · Infundir em <strong>30 a 60 minutos</strong></span>
         `,
         prescricao: `
           <strong>10 U de Insulina Regular + 100 mL de SG 50% em BIC</strong><br>
@@ -887,7 +935,7 @@
           • <strong>Ataque:</strong> Amiodarona 150 mg a 300 mg (1 a 2 ampolas) + 100 mL SG 5% em 10 minutos.<br>
           • <strong>Manutenção:</strong> Amiodarona 900 mg (6 ampolas) + 482 mL de SG 5% em 24 horas.<br>
           Iniciar a <strong>33 mL/h</strong> nas primeiras 6 horas e reduzir para <strong>16 mL/h</strong> nas próximas 18 horas.<br>
-          <span class="text-slate-600"><em>Obs.: Pode-se fazer a manutenção com 900 mg em 24 horas, sem essa separação de horários, evitando erros de ajustes na BIC.</em></span>
+          <span class="text-slate-600 dark:text-slate-400"><em>Obs.: Pode-se fazer a manutenção com 900 mg em 24 horas, sem essa separação de horários, evitando erros de ajustes na BIC.</em></span>
         `,
         prescricao: `
           <strong>Ataque:</strong> Amiodarona (50 mg/mL) 3 mL + 100 mL de SG 5% EV em BIC — correr em 10 minutos.<br>
@@ -929,10 +977,10 @@
           <strong>Diluição:</strong><br>
           • <strong>Ataque:</strong> Fenitoína (50 mg/mL) 15 a 20 mg/kg + 250 mL de SF 0,9%<br>
           • <strong>Manutenção:</strong> Fenitoína (50 mg/mL) 100 mg + 100 mL de SF 0,9%<br><br>
-          <span class="text-red-700"><strong>ATENÇÃO:</strong> Velocidade máxima de infusão é de <strong>50 mg/min</strong>. A administração EV rápida (&gt; 50 mg/min) aumenta o risco de hipotensão grave e arritmias cardíacas. Em idosos considerar <strong>25 mg/min</strong>.</span>
+          <span class="text-red-700 dark:text-red-400"><strong>ATENÇÃO:</strong> Velocidade máxima de infusão é de <strong>50 mg/min</strong>. A administração EV rápida (&gt; 50 mg/min) aumenta o risco de hipotensão grave e arritmias cardíacas. Em idosos considerar <strong>25 mg/min</strong>.</span>
         `,
         prescricao: `
-          <div class="text-[10px] uppercase font-bold text-emerald-700 mb-1">Exemplo para paciente de 70 kg</div>
+          <div class="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400 mb-1">Exemplo para paciente de 70 kg</div>
           <strong>Ataque:</strong><br>
           Fenitoína (50 mg/mL) 20 mL + 250 mL de SF 0,9% EV em BIC — correr em <strong>1 hora</strong>.<br><br>
           <strong>Manutenção:</strong><br>
@@ -956,7 +1004,41 @@
           <strong>Paciente com uso prévio:</strong><br>
           • Bólus EV <strong>2 a 2,5×</strong> a dose total diária VO<br>
           • Manter 2 ampolas 8/8h e aumentar até 6/6h se necessário.<br>
-          <span class="text-emerald-800"><em>Objetivo: perda de 1 L nas primeiras 6h até melhora da congestão.</em></span>
+          <span class="text-emerald-800 dark:text-emerald-300"><em>Objetivo: perda de 1 L nas primeiras 6h até melhora da congestão.</em></span>
+        `,
+        incluirImpressao: true
+      },
+      {
+        id: 'outro-mal-epileptico',
+        nome: 'Estado de Mal Epiléptico (Midazolam e Propofol)',
+        subtitulo: 'Protocolo de crise refratária e status epilepticus',
+        preparo: `
+          <strong>Midazolam:</strong><br>
+          • <strong>Sem acesso venoso:</strong> 10 mg IM (0,2 mg/kg, máx. 10 mg).<br>
+          • <strong>Refratário (ataque):</strong> 0,2 mg/kg EV lento; repetir a cada 3–5 min (dose total máx.: <strong>2 mg/kg</strong>) até supressão no EEG.<br>
+          • <strong>Refratário (BIC):</strong> iniciar <strong>0,05–2 mg/kg/h</strong>.<br><br>
+          <strong>Propofol <em>(exige via aérea definitiva e VM antes de iniciar)</em>:</strong><br>
+          • <strong>Ataque:</strong> 1–2 mg/kg EV (+ bólus de 0,5–2 mg/kg a cada 3–5 min, máx. <strong>10 mg/kg</strong>).<br>
+          • <strong>Manutenção:</strong> iniciar 20 mcg/kg/min (usual: 30–60 mcg/kg/min; idealmente guiado por vídeo-EEG contínuo).<br>
+          <span class="text-red-700 dark:text-red-400"><strong>ATENÇÃO:</strong> Máx. geral ~200 mcg/kg/min. Evitar <strong>&gt; 80 mcg/kg/min por &gt; 48 h</strong> (risco de síndrome de infusão do Propofol).</span>
+        `,
+        prescricao: `
+          <strong>Midazolam BIC:</strong> usar diluições da seção 1 (1, 2 ou 5 mg/mL) — faixa refratária 0,05–2 mg/kg/h.<br><br>
+          <strong>Propofol BIC:</strong> puro 10 mg/mL (frasco-amp. 50 mL) — titular de 20 mcg/kg/min até supressão epileptiforme.
+        `,
+        incluirImpressao: true
+      },
+      {
+        id: 'outro-morfina-hipodermoclise',
+        nome: 'Morfina — Hipodermóclise (Via Subcutânea)',
+        subtitulo: 'Analgesia / cuidados paliativos por via SC',
+        preparo: `
+          <strong>Apresentações:</strong> 0,1; 0,2; 1 e 10 mg/mL (amp. 1 mL); 1 mg/mL (amp. 2 mL).<br>
+          <strong>Ataque (SC):</strong> <strong>1–5 mg SC</strong> até 4/4h, em bólus.<br>
+          <strong>Manutenção (BIC SC):</strong> <strong>0,5–5 mg/h SC</strong> em bomba de infusão contínua.
+        `,
+        prescricao: `
+          Titular conforme controle de sintomas e vigilância de efeitos colaterais (sedação, depressão respiratória, constipação e náuseas), seguindo a mesma lógica da via endovenosa.
         `,
         incluirImpressao: true
       }
@@ -993,10 +1075,11 @@
       if (droga.doseInicialMin === undefined) return '';
       const minVal = droga.doseInicialMin * peso;
       const maxVal = droga.doseInicialMax * peso;
+      const fmt = (v) => formatarNum(v, v < 10 && Math.abs(v - Math.round(v)) > 0.001 ? 1 : 0);
       if (minVal === maxVal) {
-        return `${droga.doseInicialLabel} (${formatarNum(minVal, 0)} ${droga.doseInicialUnid})`;
+        return `${droga.doseInicialLabel} (${fmt(minVal)} ${droga.doseInicialUnid})`;
       }
-      return `${droga.doseInicialLabel} (${formatarNum(minVal, 0)}–${formatarNum(maxVal, 0)} ${droga.doseInicialUnid})`;
+      return `${droga.doseInicialLabel} (${fmt(minVal)}–${fmt(maxVal)} ${droga.doseInicialUnid})`;
     }
 
     // =========================================================================
@@ -1102,8 +1185,8 @@
 
       // 4. Sequência Rápida de Intubação (IOT)
       html += `
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="bg-slate-800 text-white px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="bg-slate-800 dark:bg-slate-800/90 text-white px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
             <div>
               <h2 class="font-bold text-sm sm:text-base tracking-tight">4. Sequência Rápida de Intubação (IOT / SRI)</h2>
               <p class="text-[11px] text-slate-300">Volume calculado para <strong>${formatarNum(pesoAtual, 1)} kg</strong> · Fórmula: Peso × posologia ÷ apresentação</p>
@@ -1112,7 +1195,7 @@
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
-              <thead class="bg-slate-100 text-slate-700 uppercase text-[11px] font-bold border-b border-slate-200">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 uppercase text-[11px] font-bold border-b border-slate-200 dark:border-slate-700">
                 <tr>
                   <th class="py-2.5 px-3 w-10 text-center">Imp.</th>
                   <th class="py-2.5 px-3">Droga</th>
@@ -1121,19 +1204,18 @@
                   <th class="py-2.5 px-3">Observação</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200">
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                 ${drogasIOT.map(d => `
-                  <tr class="hover:bg-slate-50 transition">
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
                     <td class="py-2.5 px-3 text-center">
                       <input type="checkbox" ${d.incluirImpressao ? 'checked' : ''} onchange="alternarImpressao(drogasIOT, '${d.id}')" class="w-4 h-4 accent-emerald-600 rounded" />
                     </td>
                     <td class="py-2.5 px-3">
-                      <div class="font-bold text-slate-900">${d.nome}</div>
-                      <div class="text-[10px] text-slate-500 font-mono">${d.formulaLabel}</div>
+                      <div class="font-bold text-slate-900 dark:text-slate-100">${d.nome}</div>
                     </td>
-                    <td class="py-2.5 px-3 font-extrabold text-emerald-700 whitespace-nowrap">${d.calcularMl(pesoAtual)}</td>
-                    <td class="py-2.5 px-3 text-slate-700 whitespace-nowrap">${d.inicioAcao}</td>
-                    <td class="py-2.5 px-3 text-slate-600 text-xs">${d.observacao}</td>
+                    <td class="py-2.5 px-3 font-extrabold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">${d.calcularMl(pesoAtual)}</td>
+                    <td class="py-2.5 px-3 text-slate-700 dark:text-slate-300 whitespace-nowrap">${d.inicioAcao}</td>
+                    <td class="py-2.5 px-3 text-slate-600 dark:text-slate-300 text-xs">${d.observacao}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1144,7 +1226,7 @@
 
       // 5. Sedoanalgesia para Procedimentos
       html += `
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div class="bg-orange-800 text-white px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
             <div>
               <h2 class="font-bold text-sm sm:text-base tracking-tight">5. Sedoanalgesia para Procedimentos</h2>
@@ -1154,7 +1236,7 @@
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs sm:text-sm">
-              <thead class="bg-slate-100 text-slate-700 uppercase text-[11px] font-bold border-b border-slate-200">
+              <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 uppercase text-[11px] font-bold border-b border-slate-200 dark:border-slate-700">
                 <tr>
                   <th class="py-2.5 px-3 w-10 text-center">Imp.</th>
                   <th class="py-2.5 px-3">Droga</th>
@@ -1163,19 +1245,18 @@
                   <th class="py-2.5 px-3">Observação</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-slate-200">
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                 ${drogasProcedimentos.map(d => `
-                  <tr class="hover:bg-slate-50 transition">
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
                     <td class="py-2.5 px-3 text-center">
                       <input type="checkbox" ${d.incluirImpressao ? 'checked' : ''} onchange="alternarImpressao(drogasProcedimentos, '${d.id}')" class="w-4 h-4 accent-emerald-600 rounded" />
                     </td>
                     <td class="py-2.5 px-3">
-                      <div class="font-bold text-slate-900">${d.nome}</div>
-                      <div class="text-[10px] text-slate-500 font-mono">${d.formulaLabel}</div>
+                      <div class="font-bold text-slate-900 dark:text-slate-100">${d.nome}</div>
                     </td>
-                    <td class="py-2.5 px-3 font-extrabold text-orange-800 whitespace-nowrap">${d.calcularMl(pesoAtual)}</td>
-                    <td class="py-2.5 px-3 text-slate-700 whitespace-nowrap">${d.inicioAcao}</td>
-                    <td class="py-2.5 px-3 text-slate-600 text-xs">${d.observacao}</td>
+                    <td class="py-2.5 px-3 font-extrabold text-orange-800 dark:text-orange-400 whitespace-nowrap">${d.calcularMl(pesoAtual)}</td>
+                    <td class="py-2.5 px-3 text-slate-700 dark:text-slate-300 whitespace-nowrap">${d.inicioAcao}</td>
+                    <td class="py-2.5 px-3 text-slate-600 dark:text-slate-300 text-xs">${d.observacao}</td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1186,8 +1267,8 @@
 
       // 6. Outros
       html += `
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="bg-slate-700 text-white px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="bg-slate-700 dark:bg-slate-800 text-white px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
             <div>
               <h2 class="font-bold text-sm sm:text-base tracking-tight">6. Outros</h2>
               <p class="text-[11px] text-slate-200">Protocolos práticos de preparo, diluição e prescrição em BIC</p>
@@ -1196,21 +1277,21 @@
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4">
             ${protocolosOutros.map(p => `
-              <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 hover:border-slate-400 transition flex flex-col gap-3">
+              <div class="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-slate-50/60 dark:bg-slate-800/50 hover:border-slate-400 dark:hover:border-slate-500 transition flex flex-col gap-3">
                 <div class="flex items-start justify-between gap-2">
                   <label class="flex items-start gap-2 cursor-pointer">
                     <input type="checkbox" ${p.incluirImpressao ? 'checked' : ''} onchange="alternarImpressao(protocolosOutros, '${p.id}')" class="mt-1 w-4 h-4 accent-emerald-600 rounded" />
                     <div>
-                      <h3 class="font-bold text-slate-900 text-sm sm:text-base">${p.nome}</h3>
-                      <p class="text-[11px] text-slate-500 font-medium">${p.subtitulo}</p>
+                      <h3 class="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base">${p.nome}</h3>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">${p.subtitulo}</p>
                     </div>
                   </label>
                 </div>
-                <div class="bg-white border border-slate-200 rounded-lg p-3 text-xs text-slate-700 leading-relaxed">
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-3 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
                   ${p.preparo}
                 </div>
-                <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-xs text-emerald-950 leading-relaxed">
-                  <div class="text-[10px] uppercase font-extrabold text-emerald-800 tracking-wide mb-1">Prescrição na Prática</div>
+                <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 rounded-lg p-3 text-xs text-emerald-950 dark:text-emerald-100 leading-relaxed">
+                  <div class="text-[10px] uppercase font-extrabold text-emerald-800 dark:text-emerald-300 tracking-wide mb-1">Prescrição na Prática</div>
                   ${p.prescricao}
                 </div>
               </div>
@@ -1225,7 +1306,7 @@
     function renderizarSecaoBIC(categoria, titulo, headerColor, lista) {
       const refLista = categoria === 'dva' ? 'drogasDVA' : (categoria === 'bnm' ? 'drogasBNM' : 'drogasSedo');
       return `
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div class="${headerColor} text-white px-4 sm:px-5 py-3 flex items-center justify-between">
             <div>
               <h2 class="font-bold text-sm sm:text-base tracking-tight">${titulo}</h2>
@@ -1256,44 +1337,44 @@
               const sliderVal = isFixoMlh ? valorMlhAtual : d.doseAtual;
               const tabelaItens = isFixoMlh ? dil.dosesTabelaMlh : (dil.dosesTabela ?? d.dosesTabela);
               return `
-                <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 hover:border-teal-400 transition flex flex-col gap-3">
+                <div class="border border-slate-200 dark:border-slate-700 rounded-xl p-4 bg-slate-50/50 dark:bg-slate-800/50 hover:border-teal-400 dark:hover:border-teal-500 transition flex flex-col gap-3">
                   <div class="flex items-start justify-between gap-2">
                     <label class="flex items-start gap-2 cursor-pointer">
                       <input type="checkbox" ${d.incluirImpressao ? 'checked' : ''} onchange="alternarImpressao(${refLista}, '${d.id}')" class="mt-1 w-4 h-4 accent-emerald-600 rounded" />
                       <div>
-                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">${d.nome}</h3>
-                        <p class="text-[11px] text-slate-500 font-medium">${d.pesoDependente ? 'Dependente do peso' : 'Dose fixa (independe do peso)'}</p>
+                        <h3 class="font-bold text-slate-900 dark:text-slate-100 text-sm sm:text-base">${d.nome}</h3>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">${d.pesoDependente ? 'Dependente do peso' : 'Dose fixa (independe do peso)'}</p>
                       </div>
                     </label>
-                    <span class="text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200 px-2 py-0.5 rounded-md whitespace-nowrap">
+                    <span class="text-[11px] font-bold bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 px-2 py-0.5 rounded-md whitespace-nowrap">
                       ${dil.unidadeConc === 'mL/mL' ? '40 mL total' : (dil.conc >= 10000 ? `${dil.conc / 1000} mg/mL` : `${dil.conc} ${dil.unidadeConc}`)}
                     </span>
                   </div>
 
                   <!-- Seletor de Diluição -->
                   <div>
-                    <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Diluição Padrão</label>
-                    <select onchange="atualizarDiluicaoBIC('${categoria}', '${d.id}', this.value)" class="w-full text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800 font-medium focus:outline-none focus:border-teal-500">
+                    <label class="block text-[10px] uppercase font-bold text-slate-400 dark:text-slate-400 mb-1">Diluição Padrão</label>
+                    <select onchange="atualizarDiluicaoBIC('${categoria}', '${d.id}', this.value)" class="w-full text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-800 dark:text-slate-100 font-medium focus:outline-none focus:border-teal-500">
                       ${d.diluicoes.map((op, idx) => `<option value="${idx}" ${idx === d.diluicaoIdx ? 'selected' : ''}>${op.label}</option>`).join('')}
                     </select>
                   </div>
 
                   ${doseInicialTxt ? `
-                    <div class="bg-blue-50 border border-blue-100 rounded-lg px-2.5 py-1.5 text-[11px] text-blue-900">
+                    <div class="bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/70 rounded-lg px-2.5 py-1.5 text-[11px] text-blue-900 dark:text-blue-200">
                       <strong>Dose inicial:</strong> ${doseInicialTxt}
                     </div>
                   ` : ''}
 
                   <!-- Slider Interativo -->
-                  <div class="bg-white border border-slate-200 rounded-xl p-3">
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-3">
                     <div class="flex items-center justify-between mb-1.5 gap-2">
                       <div>
                         <span class="text-[10px] uppercase font-semibold text-slate-400 block">${isFixoMlh ? 'Dose Equivalente (travado em 1–2 mL/h)' : 'Dose Selecionada'}</span>
-                        <span id="dose-label-${d.id}" class="text-xs sm:text-sm font-bold text-slate-800">${textoDoseAtual}</span>
+                        <span id="dose-label-${d.id}" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">${textoDoseAtual}</span>
                       </div>
-                      <div class="text-right bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1 shrink-0">
-                        <span class="text-[10px] uppercase font-bold text-emerald-700 block">Vazão na BIC</span>
-                        <span id="rate-label-${d.id}" class="text-base sm:text-lg font-extrabold text-emerald-800">${formatarNum(vazaoAtual, 1)} mL/h</span>
+                      <div class="text-right bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-lg px-3 py-1 shrink-0">
+                        <span class="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400 block">Vazão na BIC</span>
+                        <span id="rate-label-${d.id}" class="text-base sm:text-lg font-extrabold text-emerald-800 dark:text-emerald-300">${formatarNum(vazaoAtual, 1)} mL/h</span>
                       </div>
                     </div>
                     <input
@@ -1313,24 +1394,22 @@
                       if (isFixoMlh) {
                         const eqDose = d.pesoDependente ? (itemVal * dil.conc) / pesoAtual : (itemVal * dil.conc);
                         return `
-                          <div class="bg-slate-100 rounded-md py-1 px-1 border border-slate-200">
-                            <div class="text-[10px] text-slate-500 font-semibold">${d.pesoDependente ? formatarNum(eqDose, 2) : formatarNum(eqDose, 0)}</div>
-                            <div class="text-xs font-bold text-slate-900">${formatarNum(itemVal, 1)} <span class="text-[9px] font-normal text-slate-500">mL/h</span></div>
+                          <div class="bg-slate-100 dark:bg-slate-900/90 rounded-md py-1 px-1 border border-slate-200 dark:border-slate-700">
+                            <div class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">${d.pesoDependente ? formatarNum(eqDose, 2) : formatarNum(eqDose, 0)}</div>
+                            <div class="text-xs font-bold text-slate-900 dark:text-slate-100">${formatarNum(itemVal, 1)} <span class="text-[9px] font-normal text-slate-500 dark:text-slate-400">mL/h</span></div>
                           </div>
                         `;
                       }
                       const mlh = calcularVazaoBIC(d, itemVal, pesoAtual);
-                      const casas = itemVal < 0.1 ? 2 : (itemVal % 1 !== 0 ? 1 : 0);
+                      const casas = Math.abs(itemVal * 10 - Math.round(itemVal * 10)) > 0.001 ? 2 : (itemVal % 1 !== 0 ? 1 : 0);
                       return `
-                        <div class="bg-slate-100 rounded-md py-1 px-1 border border-slate-200">
-                          <div class="text-[10px] text-slate-500 font-semibold">${formatarNum(itemVal, casas)}</div>
-                          <div class="text-xs font-bold text-slate-900">${formatarNum(mlh, 1)} <span class="text-[9px] font-normal text-slate-500">mL/h</span></div>
+                        <div class="bg-slate-100 dark:bg-slate-900/90 rounded-md py-1 px-1 border border-slate-200 dark:border-slate-700">
+                          <div class="text-[10px] text-slate-500 dark:text-slate-400 font-semibold">${formatarNum(itemVal, casas)}</div>
+                          <div class="text-xs font-bold text-slate-900 dark:text-slate-100">${formatarNum(mlh, 1)} <span class="text-[9px] font-normal text-slate-500 dark:text-slate-400">mL/h</span></div>
                         </div>
                       `;
                     }).join('')}
                   </div>
-
-                  <p class="text-[11px] text-slate-600 italic leading-snug">${d.nota}</p>
                 </div>
               `;
             }).join('')}
@@ -1428,7 +1507,7 @@
                       }).join(' | ')
                     : tabelaItensPrint.map(dose => {
                         const mlh = calcularVazaoBIC(d, dose, pesoAtual);
-                        const casas = dose < 0.1 ? 2 : (dose % 1 !== 0 ? 1 : 0);
+                        const casas = Math.abs(dose * 10 - Math.round(dose * 10)) > 0.001 ? 2 : (dose % 1 !== 0 ? 1 : 0);
                         return `<strong>${formatarNum(dose, casas)}</strong>→${formatarNum(mlh, 1)}`;
                       }).join(' | ');
                   return `
@@ -1464,7 +1543,7 @@
                   const dil = d.diluicoes[d.diluicaoIdx];
                   const tabelaTxt = d.dosesTabela.map(dose => {
                     const mlh = calcularVazaoBIC(d, dose, pesoAtual);
-                    const casas = dose < 0.1 ? 2 : (dose % 1 !== 0 ? 1 : 0);
+                    const casas = Math.abs(dose * 10 - Math.round(dose * 10)) > 0.001 ? 2 : (dose % 1 !== 0 ? 1 : 0);
                     return `<strong>${formatarNum(dose, casas)}</strong>→${formatarNum(mlh, 1)}`;
                   }).join(' | ');
                   return `
@@ -1499,7 +1578,7 @@
                   const dil = d.diluicoes[d.diluicaoIdx];
                   const tabelaTxt = d.dosesTabela.map(dose => {
                     const mlh = calcularVazaoBIC(d, dose, pesoAtual);
-                    const casas = dose < 0.1 ? 2 : (dose % 1 !== 0 ? 1 : 0);
+                    const casas = Math.abs(dose * 10 - Math.round(dose * 10)) > 0.001 ? 2 : (dose % 1 !== 0 ? 1 : 0);
                     return `<strong>${formatarNum(dose, casas)}</strong>→${formatarNum(mlh, 1)}`;
                   }).join(' | ');
                   return `
@@ -1533,7 +1612,7 @@
               <tbody>
                 ${iotSel.map(d => `
                   <tr>
-                    <td><strong>${d.nome}</strong><br><span style="font-size:6.2px;color:#475569;">${d.formulaLabel}</span></td>
+                    <td><strong>${d.nome}</strong></td>
                     <td style="font-weight: 800; color: #065f46;">${d.calcularMl(pesoAtual)}</td>
                     <td>${d.inicioAcao}</td>
                     <td style="font-size: 7.2px;">${d.observacao}</td>
@@ -1562,7 +1641,7 @@
               <tbody>
                 ${procSel.map(d => `
                   <tr>
-                    <td><strong>${d.nome}</strong><br><span style="font-size:6.2px;color:#475569;">${d.formulaLabel}</span></td>
+                    <td><strong>${d.nome}</strong></td>
                     <td style="font-weight: 800; color: #9a3412;">${d.calcularMl(pesoAtual)}</td>
                     <td>${d.inicioAcao}</td>
                     <td style="font-size: 7.2px;">${d.observacao}</td>
@@ -1617,8 +1696,44 @@
       document.getElementById('print-sheet').innerHTML = html;
     }
 
+    // Tema Claro / Escuro
+    let temaAntesDeImprimirEraEscuro = false;
+
+    function atualizarBotaoTema() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const moon = document.getElementById('theme-icon-moon');
+      const sun = document.getElementById('theme-icon-sun');
+      const label = document.getElementById('theme-toggle-label');
+      if (moon) moon.classList.toggle('hidden', isDark);
+      if (sun) sun.classList.toggle('hidden', !isDark);
+      if (label) label.textContent = isDark ? 'Claro' : 'Escuro';
+    }
+
+    function alternarTema() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('tema-emergencia', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      atualizarBotaoTema();
+    }
+
+    window.addEventListener('beforeprint', () => {
+      temaAntesDeImprimirEraEscuro = document.documentElement.classList.contains('dark');
+      if (temaAntesDeImprimirEraEscuro) {
+        document.documentElement.classList.remove('dark');
+      }
+    });
+
+    window.addEventListener('afterprint', () => {
+      if (temaAntesDeImprimirEraEscuro) {
+        document.documentElement.classList.add('dark');
+        temaAntesDeImprimirEraEscuro = false;
+      }
+    });
+
     // Inicialização
     window.addEventListener('DOMContentLoaded', () => {
+      atualizarBotaoTema();
       const agora = new Date();
       document.getElementById('patient-datetime').value = agora.toLocaleString('pt-BR', {
         day: '2-digit',

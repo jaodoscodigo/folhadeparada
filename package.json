@@ -1,0 +1,16 @@
+{
+  "name": "folhadeparada",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Guia Rápido de Emergência — Cálculo de Doses e Diluições",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
