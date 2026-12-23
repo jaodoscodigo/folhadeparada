@@ -714,9 +714,13 @@
         id: 'dva-tridil',
         nome: 'Tridil (Nitroglicerina) (corrigido)',
         diluicoes: [
-          { label: '1 amp de 50 mg (10 mL) + 240 mL (200 mcg/mL)', conc: 200, unidadeConc: 'mcg/mL' }
+          { label: '1 amp de 50 mg (10 mL) + 240 mL SF 0,9% ou SG 5% = 250 mL (200 mcg/mL)', conc: 200, unidadeConc: 'mcg/mL' },
+          { label: '1 amp de 25 mg (5 mL) + 245 mL SF 0,9% ou SG 5% = 250 mL (100 mcg/mL)', conc: 100, unidadeConc: 'mcg/mL' },
+          { label: '2 amp de 50 mg (20 mL) + 230 mL SF 0,9% ou SG 5% = 250 mL (400 mcg/mL)', conc: 400, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
+        doseInicialFixa: true,
+        doseInicialLabel: 'Iniciar com 5 mcg/min; aumentar 5 mcg/min a cada 3–5 min até 20 mcg/min (dose máx.: 400 mcg/min)',
         unidadeDose: 'mcg/min',
         pesoDependente: false,
         minDose: 5,
