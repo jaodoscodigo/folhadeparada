@@ -653,12 +653,14 @@
         id: 'dva-dopa',
         nome: 'Dopamina (corrigida)',
         diluicoes: [
-          { label: 'Padrão corrigido: 5 amp (50 mg/10 mL = 250 mg) + 200 mL SF (1000 mcg/mL)', conc: 1000, unidadeConc: 'mcg/mL' }
+          { label: 'Padrão corrigido: 5 amp (50 mg/10 mL = 250 mg) + 200 mL SG 5% = 250 mL (1000 mcg/mL)', conc: 1000, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
+        doseInicialFixa: true,
+        doseInicialLabel: 'Iniciar com 1–5 mcg/kg/min; aumentar a cada 5–10 min até 5–10 mcg/kg/min',
         unidadeDose: 'mcg/kg/min',
         pesoDependente: true,
-        minDose: 5,
+        minDose: 1,
         maxDose: 20,
         stepDose: 1,
         doseAtual: 5,
