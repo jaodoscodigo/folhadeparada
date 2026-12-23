@@ -380,8 +380,8 @@
         id: 'sedo-quetamina',
         nome: 'Ketamina (Cetamina)',
         diluicoes: [
-          { label: '2 mL (100 mg) + 98 mL SG 5% = 100 mL (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' },
-          { label: '10 mL (500 mg) + 490 mL SG 5% = 500 mL (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' },
+          { label: '2 mL (100 mg) + 98 mL SF 0,9% ou SG 5% = 100 mL (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' },
+          { label: '10 mL (500 mg) + 490 mL SF 0,9% ou SG 5% = 500 mL (1 mg/mL)', conc: 1, unidadeConc: 'mg/mL' },
           { label: '2 mL (100 mg) + 8 mL SF 0,9% = 10 mL (10 mg/mL)', conc: 10, unidadeConc: 'mg/mL' }
         ],
         diluicaoIdx: 0,
@@ -392,10 +392,10 @@
         unidadeDose: 'mg/kg/h',
         pesoDependente: true,
         minDose: 0.02,
-        maxDose: 1.0,
+        maxDose: 0.5,
         stepDose: 0.02,
         doseAtual: 0.1,
-        dosesTabela: [0.05, 0.1, 0.25, 0.5, 0.75, 1.0],
+        dosesTabela: [0.05, 0.1, 0.25, 0.5],
         nota: '',
         incluirImpressao: true
       },
@@ -860,10 +860,10 @@
       {
         id: 'proc-cetamina',
         nome: 'Cetamina (50 mg/mL)',
-        formulaLabel: 'Sedação inic: 1–2·W/50 | Repetir: 0,5–1·W/50 | Menor: 0,25–0,5·W/50 | Analg. PS: 0,1–0,3·W/50 EV (1–2·W/50 IM)',
-        calcularMl: (peso) => `Sed. inicial: <strong>${formatarNum((1 * peso) / 50, 2)}–${formatarNum((2 * peso) / 50, 2)} mL</strong> EV<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Repetir: ${formatarNum((0.5 * peso) / 50, 2)}–${formatarNum((1 * peso) / 50, 2)} mL EV</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Menor dose: ${formatarNum((0.25 * peso) / 50, 2)}–${formatarNum((0.5 * peso) / 50, 2)} mL EV</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Analg. PS: ${formatarNum((0.1 * peso) / 50, 2)}–${formatarNum((0.3 * peso) / 50, 2)} mL EV (${formatarNum((1 * peso) / 50, 2)}–${formatarNum((2 * peso) / 50, 2)} mL IM)</span>`,
+        formulaLabel: 'Sedação inic: 1–2·W/50 | Repetir: 0,5–1·W/50 | Menor: 0,25–0,5·W/50 | Analg. PS: 0,1–0,3·W/50 EV | Sedação IM: 2–3·W/50',
+        calcularMl: (peso) => `Sed. inicial: <strong>${formatarNum((1 * peso) / 50, 2)}–${formatarNum((2 * peso) / 50, 2)} mL</strong> EV<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Repetir: ${formatarNum((0.5 * peso) / 50, 2)}–${formatarNum((1 * peso) / 50, 2)} mL EV</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Menor dose: ${formatarNum((0.25 * peso) / 50, 2)}–${formatarNum((0.5 * peso) / 50, 2)} mL EV</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Analg. PS: ${formatarNum((0.1 * peso) / 50, 2)}–${formatarNum((0.3 * peso) / 50, 2)} mL EV</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Sedação IM: ${formatarNum((2 * peso) / 50, 2)}–${formatarNum((3 * peso) / 50, 2)} mL</span>`,
         inicioAcao: '30–60 s',
-        observacao: 'Ampola 50 mg/mL — Sedação inicial: 1–2 mg/kg em 1–2 min (repetir 0,5–1 mg/kg a cada 5–10 min se necessário; doses menores 0,25–0,5 mg/kg conforme sedação concomitante/estado clínico) | Analgesia PS: 0,1–0,3 mg/kg EV ou 1–2 mg/kg IM',
+        observacao: 'Ampola 50 mg/mL — Sedação inicial: 1–2 mg/kg EV em 30–50 s (repetir 0,5–1 mg/kg a cada 5–15 min se necessário; doses menores 0,25–0,5 mg/kg conforme sedação concomitante/estado clínico) | IM: 2–3 mg/kg (repetir a cada 5–10 min s/n) | Analgesia PS: 0,1–0,3 mg/kg EV',
         incluirImpressao: true
       },
       {
