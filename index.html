@@ -470,11 +470,11 @@
         doseInicialLabel: '0,05 mg/kg EV lento em 5 min (2–10 mg)',
         unidadeDose: 'mg/h',
         pesoDependente: false,
-        minDose: 2,
+        minDose: 0.5,
         maxDose: 30,
-        stepDose: 1,
+        stepDose: 0.5,
         doseAtual: 2,
-        dosesTabela: [2, 4, 6, 10, 20, 30],
+        dosesTabela: [0.5, 1, 2, 4, 10, 30],
         nota: '',
         incluirImpressao: true
       },
@@ -828,13 +828,13 @@
       {
         id: 'proc-dimorf',
         nome: 'Morfina (Dimorf)',
-        formulaLabel: 'Bolus: 2–3 mg EV | Ataque: 0,05·W mg (2–10 mg) | Interm.: 1 mL (10 mg/mL) + 10 mL AD',
+        formulaLabel: 'Bolus: 2–3 mg EV | Ataque: 0,05·W mg (2–10 mg) | Preparo: 1 mL (10 mg/mL) + 4 mL AD = 2 mg/mL',
         calcularMl: (peso) => {
           const ataque = 0.05 * peso;
           return `2–3 mg EV bolus<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Ataque: ${formatarNum(ataque, 1)} mg EV (5 min)</span>`;
         },
         inicioAcao: '2–5 min',
-        observacao: 'Analgesia — 2–3 mg EV em bolus a cada 2–5 min até alívio da dor | Ataque: 0,05 mg/kg (2–10 mg) EV lento em 5 min (repetir em 15–30 min s/n) | Preparo intermitente: 1 mL (10 mg/mL) + 10 mL AD (≈ 1 mg/mL; bólus 2 mg = 2 mL) | Manutenção: 2–4 mg até 4/4h',
+        observacao: 'Analgesia — 2–3 mg EV em bolus a cada 2–5 min até alívio da dor | Ataque: 0,05 mg/kg (2–10 mg) EV lento em 5 min (repetir em 15–30 min s/n) | Preparo para bólus: 1 mL (10 mg/mL) + 4 mL AD = 5 mL (2 mg/mL; bólus de 2 mg = 1 mL), injetar em 3–5 min | Manutenção: 2–10 mg EV a cada 4 h',
         incluirImpressao: true
       },
       {
