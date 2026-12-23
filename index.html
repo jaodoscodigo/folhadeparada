@@ -372,7 +372,7 @@
         maxDose: 0.2,
         stepDose: 0.01,
         doseAtual: 0.05,
-        dosesTabela: [0.01, 0.05, 0.1, 0.15, 0.2],
+        dosesTabela: [0.01, 0.03, 0.05, 0.1, 0.15, 0.2],
         nota: '',
         incluirImpressao: true
       },
@@ -776,7 +776,7 @@
           return `${formatarNum(mgMin / 5, 2)}–${formatarNum(mgMax / 5, 2)} mL<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">(${formatarNum(mgMin, 1)}–${formatarNum(mgMax, 1)} mg)</span>`;
         },
         inicioAcao: '1–2 min',
-        observacao: 'Indutor alternativo — <strong>0,1–0,3 mg/kg</strong> EV em bólus lento (30 s–1 min)',
+        observacao: 'Indutor alternativo — <strong>0,1–0,3 mg/kg</strong> EV em bólus lento (30 s–1 min) | Indução de anestesia sem pré-medicação: 0,2 mg/kg',
         incluirImpressao: true
       },
       {
@@ -842,10 +842,10 @@
       {
         id: 'proc-midazolam',
         nome: 'Midazolam (5 mg/mL)',
-        formulaLabel: 'Dose fixa: 0,25–2 mg (0,05–0,4 mL) EV em 2 min',
-        calcularMl: () => '0,25–2 mg EV<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">(0,05–0,4 mL)</span>',
+        formulaLabel: 'Inicial: 2–2,5 mg (0,4–0,5 mL) EV lento | Titular: 1 mg (0,2 mL) | Total: 3,5–7,5 mg (0,7–1,5 mL)',
+        calcularMl: () => '2–2,5 mg EV lento<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">(0,4–0,5 mL)</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Titular 1 mg (0,2 mL) · Total 3,5–7,5 mg (0,7–1,5 mL)</span>',
         inicioAcao: '1–3 min',
-        observacao: 'Sedação para procedimentos — <strong>0,25–2 mg</strong> EV em 2 min, podendo repetir a cada 2–5 min se necessário',
+        observacao: 'Sedação consciente — iniciar <strong>2–2,5 mg</strong> EV lento (~1 mg/30 s); titular 1 mg até o nível de sedação desejado, até dose total de <strong>3,5–7,5 mg</strong> | Pré-anestésica: 1–2 mg EV lento, repetir a cada 5–15 min se necessário',
         incluirImpressao: true
       },
       {
@@ -1014,7 +1014,7 @@
         subtitulo: 'Protocolo de crise refratária e status epilepticus',
         preparo: `
           <strong>Midazolam:</strong><br>
-          • <strong>Sem acesso venoso:</strong> 10 mg IM (0,2 mg/kg, máx. 10 mg).<br>
+          • <strong>Sem acesso venoso:</strong> 10 mg IM (0,2 mg/kg, máx. 10 mg); se necessário, repetir após 5–10 min.<br>
           • <strong>Refratário (ataque):</strong> 0,2 mg/kg EV lento; repetir a cada 3–5 min (dose total máx.: <strong>2 mg/kg</strong>) até supressão no EEG.<br>
           • <strong>Refratário (BIC):</strong> iniciar <strong>0,05–2 mg/kg/h</strong>.<br><br>
           <strong>Propofol <em>(exige via aérea definitiva e VM antes de iniciar)</em>:</strong><br>
