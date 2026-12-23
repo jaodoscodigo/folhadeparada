@@ -539,10 +539,10 @@
         unidadeDose: 'mcg/kg/min',
         pesoDependente: true,
         minDose: 5,
-        maxDose: 12,
+        maxDose: 10,
         stepDose: 1,
         doseAtual: 8,
-        dosesTabela: [5, 6, 8, 10, 12],
+        dosesTabela: [5, 6, 8, 10],
         nota: '',
         incluirImpressao: true
       },
@@ -788,11 +788,11 @@
       },
       {
         id: 'iot-rocuronio',
-        nome: 'Rocurônio',
-        formulaLabel: '1,5·W/10 mL',
-        calcularMl: (peso) => `${formatarNum((1.5 * peso) / 10, 2)} mL`,
+        nome: 'Rocurônio (10 mg/mL)',
+        formulaLabel: 'SRI: 1,5·W/10 mL | Ataque geral: 0,6·W/10 mL | Máx.: 2·W/10 mL',
+        calcularMl: (peso) => `${formatarNum((1.5 * peso) / 10, 2)} mL<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Ataque geral (0,6 mg/kg): ${formatarNum((0.6 * peso) / 10, 2)} mL</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Máx. (2 mg/kg): ${formatarNum((2 * peso) / 10, 2)} mL</span>`,
         inicioAcao: '60–90 s',
-        observacao: 'Bloqueador neuromuscular',
+        observacao: 'Bloqueador neuromuscular — dose máx. 2 mg/kg | Ataque geral: 0,6 mg/kg (na prática, 1 ampola) | Manutenção em bolus: 0,15 mg/kg quando houver 25% de recuperação (0,075–0,1 mg/kg em anestesia prolongada) | Intubar em até 90 s',
         incluirImpressao: true
       },
       {
