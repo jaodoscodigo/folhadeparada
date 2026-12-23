@@ -523,6 +523,28 @@
         dosesTabela: [0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
         nota: '',
         incluirImpressao: true
+      },
+      {
+        id: 'sedo-azul-metileno',
+        nome: 'Azul de Metileno (choque vasoplégico)',
+        diluicoes: [
+          { label: '1% (10 mg/mL): 1 amp de 10 mL (100 mg) + 50 mL SG 5% = 60 mL (≈ 1,67 mg/mL) — evitar SF', conc: 100 / 60, unidadeConc: 'mg/mL' },
+          { label: '2% (20 mg/mL): 1 amp de 5 mL (100 mg) + 50 mL SG 5% = 55 mL (≈ 1,82 mg/mL) — evitar SF', conc: 100 / 55, unidadeConc: 'mg/mL' }
+        ],
+        diluicaoIdx: 0,
+        doseInicialMin: 1,
+        doseInicialMax: 2,
+        doseInicialUnid: 'mg',
+        doseInicialLabel: 'Bólus: 1–2 mg/kg EV (geralmente em 20 min)',
+        unidadeDose: 'mg/kg/h',
+        pesoDependente: true,
+        minDose: 0.25,
+        maxDose: 2,
+        stepDose: 0.05,
+        doseAtual: 0.5,
+        dosesTabela: [0.25, 0.5, 1, 1.5, 2],
+        nota: '',
+        incluirImpressao: true
       }
     ];
 
@@ -1070,22 +1092,6 @@
         `,
         prescricao: `
           Titular conforme controle de sintomas e vigilância de efeitos colaterais (sedação, depressão respiratória, constipação e náuseas), seguindo a mesma lógica da via endovenosa.
-        `,
-        incluirImpressao: true
-      },
-      {
-        id: 'outro-azul-metileno',
-        nome: 'Azul de Metileno',
-        subtitulo: 'Choque vasoplégico — 1% (10 mg/mL, amp. 10 mL) · 2% (20 mg/mL, amp. 5 mL) · 10% (100 mg/mL, amp. 10 mL)',
-        preparo: `
-          <strong>Diluição:</strong> diluir o conteúdo do frasco-ampola em <strong>50 mL de SG 5%</strong>. Agitar bem para garantir completa dissolução.<br>
-          <strong>Administração:</strong> EV lenta em <strong>5 a 30 minutos</strong>.<br>
-          <span class="text-red-700 dark:text-red-400"><strong>ATENÇÃO:</strong> evitar diluir em soro fisiológico, pois altera a solubilidade do azul de metileno.</span>
-        `,
-        prescricao: `
-          <strong>Choque vasoplégico:</strong><br>
-          • Bólus EV de <strong>1 a 2 mg/kg</strong> (geralmente em 20 minutos)<br>
-          • Pode ser seguido de infusão contínua: <strong>0,25 a 2 mg/kg/h</strong>, conforme resposta clínica
         `,
         incluirImpressao: true
       }
