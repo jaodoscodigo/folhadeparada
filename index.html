@@ -693,16 +693,20 @@
         id: 'dva-nipride',
         nome: 'Nipride (Nitroprussiato)',
         diluicoes: [
-          { label: '1 amp (50 mg/2 mL) + 248 mL (200 mcg/mL)', conc: 200, unidadeConc: 'mcg/mL' }
+          { label: '1 amp (50 mg/2 mL) + 248 mL SG 5% = 250 mL (200 mcg/mL)', conc: 200, unidadeConc: 'mcg/mL' },
+          { label: '1 amp (50 mg/2 mL) + 498 mL SG 5% = 500 mL (100 mcg/mL)', conc: 100, unidadeConc: 'mcg/mL' },
+          { label: '1 amp (50 mg/2 mL) + 998 mL SG 5% = 1000 mL (50 mcg/mL)', conc: 50, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
+        doseInicialFixa: true,
+        doseInicialLabel: 'Iniciar com 0,3–1 mcg/kg/min e manter em 3; não exceder 8 mcg/kg/min | Referência: uso por até 3 h',
         unidadeDose: 'mcg/kg/min',
         pesoDependente: true,
         minDose: 0.3,
-        maxDose: 10,
+        maxDose: 8,
         stepDose: 0.1,
         doseAtual: 0.5,
-        dosesTabela: [0.3, 0.5, 1, 2, 5, 10],
+        dosesTabela: [0.3, 0.5, 1, 2, 5, 8],
         nota: '',
         incluirImpressao: true
       },
