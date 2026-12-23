@@ -754,10 +754,14 @@
       {
         id: 'iot-etomidato',
         nome: 'Etomidato (2 mg/mL)',
-        formulaLabel: '0,3·W/2 mL',
-        calcularMl: (peso) => `${formatarNum((0.3 * peso) / 2, 2)} mL`,
+        formulaLabel: '0,2·W/2 a 0,3·W/2 mL (máx. 30 mL = 60 mg)',
+        calcularMl: (peso) => {
+          const mgMin = Math.min(0.2 * peso, 60);
+          const mgMax = Math.min(0.3 * peso, 60);
+          return `${formatarNum(mgMin / 2, 2)}–${formatarNum(mgMax / 2, 2)} mL<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">(${formatarNum(mgMin, 1)}–${formatarNum(mgMax, 1)} mg · máx. 60 mg)</span>`;
+        },
         inicioAcao: '30–60 s',
-        observacao: 'Indutor (estabilidade hemodinâmica) — 0,3 mg/kg',
+        observacao: 'Indutor (estabilidade hemodinâmica) — <strong>0,2–0,3 mg/kg</strong> em bólus EV (30–60 s), sem diluir | Dose máx.: 60 mg (3 ampolas de 20 mg)',
         incluirImpressao: true
       },
       {
