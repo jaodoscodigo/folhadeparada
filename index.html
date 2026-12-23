@@ -403,16 +403,16 @@
         id: 'sedo-propofol',
         nome: 'Propofol',
         diluicoes: [
-          { label: 'Sedação contínua: frasco-ampola 50 mL puro (10 mg/mL)', conc: 10000, unidadeConc: 'mcg/mL' }
+          { label: 'Sedação contínua: frasco-ampola 50 mL puro (10 mg/mL — apresentação 1%; o cálculo não vale para a de 2%)', conc: 10000, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
         unidadeDose: 'mcg/kg/min',
         pesoDependente: true,
         minDose: 5,
-        maxDose: 150,
+        maxDose: 80,
         stepDose: 5,
         doseAtual: 25,
-        dosesTabela: [5, 15, 25, 50, 100, 150],
+        dosesTabela: [5, 10, 25, 50, 80],
         nota: '',
         incluirImpressao: true
       },
@@ -760,10 +760,10 @@
       {
         id: 'iot-propofol',
         nome: 'Propofol (10 mg/mL)',
-        formulaLabel: 'Hígido: 2·W/10 | Idoso: 1·W/10 | Chocado: 0,5·W/10 mL',
-        calcularMl: (peso) => `<div class="inline-block bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 rounded px-1.5 py-0.5 font-extrabold mb-0.5">Hígido: ${formatarNum((2 * peso) / 10, 2)} mL</div><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Idoso: ${formatarNum((1 * peso) / 10, 2)} mL</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Chocado: ${formatarNum((0.5 * peso) / 10, 2)} mL</span>`,
+        formulaLabel: 'Hígido: 1,5·W/10 (+ 2,5–5 mL a cada 30 s s/n) | Idoso: 1·W/10 | Chocado: 0,5·W/10 mL',
+        calcularMl: (peso) => `<div class="inline-block bg-emerald-100 dark:bg-emerald-900/50 border border-emerald-300 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 rounded px-1.5 py-0.5 font-extrabold mb-0.5">Hígido: ${formatarNum((1.5 * peso) / 10, 2)} mL</div><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Idoso: ${formatarNum((1 * peso) / 10, 2)} mL</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Chocado: ${formatarNum((0.5 * peso) / 10, 2)} mL</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Complemento: 25–50 mg (2,5–5 mL) a cada 30 s s/n</span>`,
         inicioAcao: '30–45 s',
-        observacao: 'Indutor (10 mg/mL) — <strong>Hígido: 2 mg/kg</strong> | Idoso: 1 mg/kg | Chocado: 0,5 mg/kg',
+        observacao: 'Indutor (10 mg/mL) — <strong>Hígido: 1,5 mg/kg</strong> + 25–50 mg EV a cada 30 s conforme necessário | Idoso: 1 mg/kg | Chocado: 0,5 mg/kg',
         incluirImpressao: true
       },
       {
@@ -851,10 +851,10 @@
       {
         id: 'proc-propofol',
         nome: 'Propofol (10 mg/mL)',
-        formulaLabel: '0,5·W/10 a 1·W/10 mL (frasco-amp. 10 ou 20 mL puro)',
+        formulaLabel: '0,5·W/10 a 1·W/10 mL (ampolas de 20, 50 ou 100 mL puro)',
         calcularMl: (peso) => `${formatarNum((0.5 * peso) / 10, 2)}–${formatarNum((1 * peso) / 10, 2)} mL`,
         inicioAcao: '30–45 s',
-        observacao: 'Sedação rápida — 0,5–1 mg/kg IV (frasco-ampola 10 ou 20 mL puro; reduzir em idosos/instáveis)',
+        observacao: 'Sedação rápida — 0,5–1 mg/kg IV (ampolas de 20, 50 ou 100 mL puro, 1%; reduzir em idosos/instáveis)',
         incluirImpressao: true
       },
       {
