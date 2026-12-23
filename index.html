@@ -595,17 +595,19 @@
         id: 'dva-nora',
         nome: 'Noradrenalina',
         diluicoes: [
-          { label: 'Simples: 4 amp (4 mg/4 mL) + 234 mL (64 mcg/mL)', conc: 64, unidadeConc: 'mcg/mL' },
-          { label: 'Dobrada: 8 amp (4 mg/4 mL) + 218 mL (128 mcg/mL)', conc: 128, unidadeConc: 'mcg/mL' }
+          { label: 'Simples: 4 amp (4 mg de base/4 mL) + 234 mL SF 0,9% ou SG 5% = 250 mL (64 mcg/mL)', conc: 64, unidadeConc: 'mcg/mL' },
+          { label: 'Dobrada: 8 amp (4 mg de base/4 mL) + 218 mL SF 0,9% ou SG 5% = 250 mL (128 mcg/mL)', conc: 128, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
+        doseInicialFixa: true,
+        doseInicialLabel: 'Solução padrão (64 mcg/mL): iniciar com 10 mL/h e titular a cada 5 min conforme resposta',
         unidadeDose: 'mcg/kg/min',
         pesoDependente: true,
         minDose: 0.05,
-        maxDose: 3.0,
+        maxDose: 1.0,
         stepDose: 0.05,
         doseAtual: 0.1,
-        dosesTabela: [0.05, 0.1, 0.2, 0.5, 1.0, 3.0],
+        dosesTabela: [0.05, 0.1, 0.2, 0.5, 1.0],
         nota: '',
         mostrarTotalMin: true,
         incluirImpressao: true
