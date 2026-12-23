@@ -442,13 +442,11 @@
         id: 'sedo-fentanil',
         nome: 'Fentanil',
         diluicoes: [
-          { label: '50 mL (2.500 mcg/50 mL) puro, sem diluição em BI (50 mcg/mL)', conc: 50, unidadeConc: 'mcg/mL' }
+          { label: '50 mL (5 frascos-ampola de 10 mL = 2.500 mcg) puro, sem diluição em BI (50 mcg/mL)', conc: 50, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
-        doseInicialMin: 1,
-        doseInicialMax: 2,
-        doseInicialUnid: 'mcg',
-        doseInicialLabel: '1–2 mcg/kg (20–100 mcg)',
+        doseInicialFixa: true,
+        doseInicialLabel: '25–100 mcg EV (repetir 25–50 mcg a cada 30–60 min s/n)',
         unidadeDose: 'mcg/h',
         pesoDependente: false,
         minDose: 20,
@@ -736,7 +734,7 @@
         formulaLabel: 'Usual: 2·W/50 a 5·W/50 mL | Pré-med SRI: 3·W/50 mL | Graves: 2·W/50 mL',
         calcularMl: (peso) => `${formatarNum((2 * peso) / 50, 2)}–${formatarNum((5 * peso) / 50, 2)} mL<br><span class="text-xs font-semibold text-blue-800 dark:text-blue-300">Pré-med (3 mcg/kg): ${formatarNum((3 * peso) / 50, 2)} mL</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Graves: ${formatarNum((2 * peso) / 50, 2)} mL</span>`,
         inicioAcao: '1–2 min',
-        observacao: 'Analgesia / pré-tratamento — Usual: 2–5 mcg/kg | Pré-medicação SRI: <strong>3 mcg/kg</strong> EV lento (30–60 s), 3 min antes | <strong>Pacientes graves: 2 mcg/kg</strong>',
+        observacao: 'Analgesia / pré-tratamento — Usual: 2–5 mcg/kg | Pré-medicação SRI: <strong>3 mcg/kg</strong> EV lento (30–60 s), 3 min antes | <strong>Pacientes graves: 2 mcg/kg</strong> | Hemodinâmica alterada: doses menores; PIC elevada: doses maiores',
         incluirImpressao: true
       },
       {
@@ -821,10 +819,10 @@
       {
         id: 'proc-fentanil',
         nome: 'Fentanil (50 mcg/mL)',
-        formulaLabel: 'Fixa: 1–2 mL EV | Adj. regional: 0,5–2 mL (25–100 mcg) | Dor severa: 1–2 mL',
-        calcularMl: () => '1–2 mL EV<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Regional: 0,5–2 mL (25–100 mcg)</span>',
+        formulaLabel: 'Fixa: 0,5–2 mL (25–100 mcg) EV | Repetir: 0,5–1 mL (25–50 mcg) a cada 30–60 min | IM: 1–2 mL (50–100 mcg)',
+        calcularMl: () => '0,5–2 mL EV (25–100 mcg)<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Repetir: 0,5–1 mL (25–50 mcg) a cada 30–60 min</span><br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">IM: 1–2 mL (50–100 mcg)</span>',
         inicioAcao: '1–2 min',
-        observacao: 'Analgesia IV lenta — dose fixa 1–2 mL EV (50–100 mcg) | Adjunto à anestesia regional: 25–100 mcg/dose EV em 1–2 min | Dor severa: 50–100 mcg/dose EV a cada 1–2 h (titular conforme dor e padrão respiratório)',
+        observacao: 'Analgesia IV lenta — 25–100 mcg EV (0,5–2 mL); se necessário repetir 25–50 mcg a cada 30–60 min | IM (peri/pós-operatório): 50–100 mcg (1–2 mL) | Adjunto à anestesia regional: 25–100 mcg EV em 1–2 min | Titular conforme dor e padrão respiratório',
         incluirImpressao: true
       },
       {
@@ -1072,6 +1070,7 @@
     }
 
     function formatarDoseInicial(droga, peso) {
+      if (droga.doseInicialFixa) return droga.doseInicialLabel;
       if (droga.doseInicialMin === undefined) return '';
       const minVal = droga.doseInicialMin * peso;
       const maxVal = droga.doseInicialMax * peso;
