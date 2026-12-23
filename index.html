@@ -735,16 +735,21 @@
         id: 'dva-esmolol',
         nome: 'Esmolol (corrigido)',
         diluicoes: [
-          { label: 'Padrão: 2500 mg/10 mL + 240 mL SF (10 mg/mL = 10000 mcg/mL)', conc: 10000, unidadeConc: 'mcg/mL' }
+          { label: 'Padrão: 1 amp 250 mg/mL (2500 mg/10 mL) + 240 mL SF = 250 mL (10 mg/mL = 10000 mcg/mL)', conc: 10000, unidadeConc: 'mcg/mL' },
+          { label: 'Bolsa pronta de 250 mL (10 mg/mL = 10000 mcg/mL)', conc: 10000, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
+        doseInicialMin: 0.5,
+        doseInicialMax: 0.5,
+        doseInicialUnid: 'mg',
+        doseInicialLabel: 'TSV — ataque: 0,5 mg/kg em 1 min, depois manutenção de 50 mcg/kg/min por 4 min; se resposta insatisfatória, repetir o ataque e subir a manutenção para 100 → 150 → 200 mcg/kg/min',
         unidadeDose: 'mcg/kg/min',
         pesoDependente: true,
         minDose: 25,
-        maxDose: 50,
+        maxDose: 200,
         stepDose: 5,
-        doseAtual: 25,
-        dosesTabela: [25, 30, 40, 50],
+        doseAtual: 50,
+        dosesTabela: [50, 100, 150, 200],
         nota: '',
         incluirImpressao: true
       }
