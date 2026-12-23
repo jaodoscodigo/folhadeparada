@@ -670,17 +670,18 @@
         id: 'dva-dobuta',
         nome: 'Dobutamina',
         diluicoes: [
-          { label: 'Simples: 1 amp (250 mg/20 mL) + 230 mL SF (1000 mcg/mL)', conc: 1000, unidadeConc: 'mcg/mL' },
-          { label: 'Concentrada: 4 amp (250 mg/20 mL) + 170 mL SF (4000 mcg/mL)', conc: 4000, unidadeConc: 'mcg/mL' }
+          { label: 'Simples (sem restrição hídrica): 1 amp (250 mg/20 mL) + 230 mL SG 5% = 250 mL (1000 mcg/mL)', conc: 1000, unidadeConc: 'mcg/mL' },
+          { label: 'Concentrada (restrição hídrica): 2 amp (250 mg/20 mL = 500 mg) + 210 mL SG 5% = 250 mL (2000 mcg/mL)', conc: 2000, unidadeConc: 'mcg/mL' },
+          { label: 'Muito concentrada: 4 amp (250 mg/20 mL = 1000 mg) + 170 mL SG 5% = 250 mL (4000 mcg/mL)', conc: 4000, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
         unidadeDose: 'mcg/kg/min',
         pesoDependente: true,
-        minDose: 2,
+        minDose: 2.5,
         maxDose: 20,
         stepDose: 0.5,
         doseAtual: 5,
-        dosesTabela: [2, 5, 7.5, 10, 15, 20],
+        dosesTabela: [2.5, 5, 7.5, 10, 15, 20],
         nota: '',
         incluirImpressao: true
       },
