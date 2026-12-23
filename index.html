@@ -633,9 +633,12 @@
         id: 'dva-adrena',
         nome: 'Adrenalina',
         diluicoes: [
-          { label: '10 amp (1 mg/mL) + 90 mL SF (100 mcg/mL)', conc: 100, unidadeConc: 'mcg/mL' }
+          { label: '10 amp (1 mg/mL) + 90 mL SF 0,9% ou SG 5% = 100 mL (100 mcg/mL)', conc: 100, unidadeConc: 'mcg/mL' },
+          { label: '1 amp (1 mg/mL) + 99 mL SF 0,9% ou SG 5% = 100 mL (1:100.000 — 10 mcg/mL)', conc: 10, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
+        doseInicialFixa: true,
+        doseInicialLabel: 'PCR: 1 mg (1 mL + 9 mL SF = 10 mL, 1:10.000) EV em bólus a cada 3–5 min | Instabilidade hemodinâmica: 2–10 mcg/min com a solução de 10 mcg/mL (1:100.000)',
         unidadeDose: 'mcg/kg/min',
         pesoDependente: true,
         minDose: 0.02,
