@@ -569,9 +569,14 @@
         id: 'bnm-atracurio',
         nome: 'Atracúrio',
         diluicoes: [
-          { label: '10 amp (25 mg/2,5 mL = 250 mg) + 225 mL SF = 250 mL (1 mg/mL)', conc: 1000, unidadeConc: 'mcg/mL' }
+          { label: '10 amp (25 mg/2,5 mL = 250 mg) + 225 mL SF 0,9% ou SG 5% = 250 mL (1 mg/mL)', conc: 1000, unidadeConc: 'mcg/mL' },
+          { label: '5 amp (50 mg/5 mL = 250 mg) + 225 mL SF 0,9% ou SG 5% = 250 mL (1 mg/mL)', conc: 1000, unidadeConc: 'mcg/mL' }
         ],
         diluicaoIdx: 0,
+        doseInicialMin: 0.3,
+        doseInicialMax: 0.6,
+        doseInicialUnid: 'mg',
+        doseInicialLabel: '0,3–0,6 mg/kg EV direto (suplementar 0,1–0,2 mg/kg s/n)',
         unidadeDose: 'mcg/kg/min',
         pesoDependente: true,
         minDose: 5,
