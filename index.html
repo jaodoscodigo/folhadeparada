@@ -431,10 +431,10 @@
         unidadeDose: 'mcg/kg/h',
         pesoDependente: true,
         minDose: 0.2,
-        maxDose: 1.5,
+        maxDose: 0.7,
         stepDose: 0.1,
         doseAtual: 0.4,
-        dosesTabela: [0.2, 0.4, 0.6, 0.8, 1.0, 1.5],
+        dosesTabela: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
         nota: '',
         incluirImpressao: true
       },
@@ -869,16 +869,16 @@
       {
         id: 'proc-precedex',
         nome: 'Precedex (Dexmedetomidina — 4 mcg/mL)',
-        formulaLabel: 'Ataque: 0,5–1·W mcg (10 min) | Manut.: 0,1–0,8 mcg/kg/h',
+        formulaLabel: 'Ataque: 0,5–1·W mcg (10 min) | Manut.: 0,2–0,7 mcg/kg/h',
         calcularMl: (peso) => {
           const minMcg = 0.5 * peso;
           const maxMcg = 1 * peso;
           const mlMin = minMcg / 4;
           const mlMax = maxMcg / 4;
-          return `Ataque: ${formatarNum(mlMin, 1)}–${formatarNum(mlMax, 1)} mL<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">BIC: ${formatarNum((0.1 * peso) / 4, 1)}–${formatarNum((0.8 * peso) / 4, 1)} mL/h</span>`;
+          return `Ataque: ${formatarNum(mlMin, 1)}–${formatarNum(mlMax, 1)} mL<br><span class="text-xs font-semibold text-slate-600 dark:text-slate-400">BIC: ${formatarNum((0.2 * peso) / 4, 1)}–${formatarNum((0.7 * peso) / 4, 1)} mL/h</span>`;
         },
         inicioAcao: '10 min (infusão)',
-        observacao: 'Adjuvante em procedimentos — ataque 0,5–1 mcg/kg em 10 min (limite inferior para menos invasivos, ex.: oftalmológicos) | Manutenção: 0,1–0,8 mcg/kg/h (titular conforme efeito)',
+        observacao: 'Adjuvante em procedimentos — ataque 0,5–1 mcg/kg em 10 min (limite inferior para menos invasivos, ex.: oftalmológicos) | Manutenção: 0,2–0,7 mcg/kg/h (ajustar a cada 30 min; dose máx. 17,8 mcg/kg/dia)',
         incluirImpressao: true
       },
       {
